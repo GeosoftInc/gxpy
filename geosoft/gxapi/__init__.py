@@ -3901,14 +3901,12 @@ SYS_RUN_HOLD_ALWAYS = 1024
 #
 # Type of application to run
 
-#: Things such as .BAT files, copy commands, etc. (A console window is created)
-SYS_RUN_TYPE_DOS = 1
 #: Any program (.EXE) (a console window is created)
 SYS_RUN_TYPE_EXE = 0
+#: Things such as .BAT files, copy commands, etc. (A console window is created)
+SYS_RUN_TYPE_DOS = 1
 #: Windows applications that do not require a console window.
 SYS_RUN_TYPE_WINDOWS = 2
-#: Run directly from command line (ie. notepad.exe 'file.txt')
-SYS_RUN_TYPE_CMD_LINE = 4
 
 #
 # SYS_RUN_WIN constants

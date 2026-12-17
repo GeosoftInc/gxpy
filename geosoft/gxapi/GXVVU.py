@@ -272,6 +272,49 @@ class GXVVU(gxapi_cy.WrapVVU):
 
 
     @classmethod
+    def gaussian_energy_broaden(cls, vv_i, vv_o, fwhm_a, fwhm_b, fwhm_c, energy_a0, energy_a1, energy_a2):
+        """
+        
+        Apply energy-dependent Gaussian broadening (GEB) to a `GXVV <geosoft.gxapi.GXVV>`, as used to apply a detector's resolution on top of a reference/simulated gamma-ray spectrum.
+        
+        :param vv_i:       Input (unbroadened) `GXVV <geosoft.gxapi.GXVV>`
+        :param vv_o:       Output (broadened) `GXVV <geosoft.gxapi.GXVV>`
+        :param fwhm_a:     FWHM constant coefficient (MeV)
+        :param fwhm_b:     FWHM linear (sqrt) coefficient (MeV^1/2)
+        :param fwhm_c:     FWHM quadratic coefficient (unitless)
+        :param energy_a0:  Energy calibration constant term (MeV)
+        :param energy_a1:  Energy calibration linear term (MeV/channel)
+        :param energy_a2:  Energy calibration quadratic term (MeV/channel^2)
+        :type  vv_i:       GXVV
+        :type  vv_o:       GXVV
+        :type  fwhm_a:     float
+        :type  fwhm_b:     float
+        :type  fwhm_c:     float
+        :type  energy_a0:  float
+        :type  energy_a1:  float
+        :type  energy_a2:  float
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft End-User License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic>`_
+
+        **Note:** FWHM(E) = fwhm_a + fwhm_b*sqrt(E + fwhm_c*E^2), E in MeV - see Fauzi et al.,
+        J. Phys.: Conf. Ser. 2431 012070 (2022), doi:10.1088/1742-6596/2431/1/012070.
+
+        Per-channel energy is E(channel) = energy_a0 + energy_a1*channel + energy_a2*channel^2,
+        i.e. energy_a2 multiplies channel^2 and is not itself squared.
+
+        All six coefficients must be on an MeV scale, as required by the FWHM formula. An MCF
+        file's energyCal A0/A1/A2 are in keV (e.g. A1 = 11.71875 keV/channel for a
+        256-channel/3000 keV detector), so divide all three by 1000 before calling.
+        """
+        
+        gxapi_cy.WrapVVU._gaussian_energy_broaden(GXContext._get_tls_geo(), vv_i, vv_o, fwhm_a, fwhm_b, fwhm_c, energy_a0, energy_a1, energy_a2)
+        
+
+
+
+    @classmethod
     def clip(cls, vv, min, max, clip):
         """
         

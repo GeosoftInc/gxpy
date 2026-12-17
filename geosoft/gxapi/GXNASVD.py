@@ -322,13 +322,15 @@ class GXNASVD(gxapi_cy.WrapNASVD):
 
 
 
-    def serialize(self, output_directory):
+    def serialize(self, output_directory, report_progress):
         """
         
         Serialize the NASVD object
         
         :param output_directory:  The output directory to place the serialized files. A new directory will be created if it does not exist. Any existing files in the directory will be overwritten.
+        :param report_progress:   1: Report progress, 0: Do not report progress - via std::cout
         :type  output_directory:  str
+        :type  report_progress:   int
 
         .. versionadded:: 2025.2.0
 
@@ -337,7 +339,7 @@ class GXNASVD(gxapi_cy.WrapNASVD):
         **Note:** Serializes the NASVD object to a format suitable for storage or transmission.
         """
         
-        self._serialize(output_directory.encode())
+        self._serialize(output_directory.encode(), report_progress)
         
 
 

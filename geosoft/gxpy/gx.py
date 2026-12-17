@@ -1,4 +1,4 @@
-#  Copyright (c) 2025 Bentley Systems, Incorporated. All rights reserved.
+#  Copyright (c) 2026 Bentley Systems, Incorporated. All rights reserved.
 """
 GX Context and related methods required for Geosoft Python.
 
@@ -475,6 +475,67 @@ class GXpyContext:
         global _tls
         return getattr(_tls, cls._tls_instance_name, None)
 
+    @classmethod
+    def _detach_internal(cls):
+        global _tls
+        state = (cls._get_instance(), getattr(_tls, '_gxpy_tls_globals', None))
+        cls._set_instance(None)
+        _tls._gxpy_tls_globals = None
+        return state
+
+    @classmethod
+    def _attach_internal(cls, state):
+        global _tls
+        if cls._get_instance() is not None or getattr(_tls, '_gxpy_tls_globals', None) is not None:
+            raise GXException("A GXpy context is already active on the current thread.")
+        instance, tls_globals = state
+        cls._set_instance(instance)
+        _tls._gxpy_tls_globals = tls_globals
+
+    @classmethod
+    def _detach_session_internal(cls):
+        global _tls
+        state = (
+            gxapi.GXContext._try_get_tls_geo(),
+            cls._get_instance(),
+            getattr(_tls, '_gxpy_tls_globals', None),
+        )
+        try:
+            gxapi.GXContext._detach_internal()
+            cls._set_instance(None)
+            _tls._gxpy_tls_globals = None
+        except BaseException:
+            gxapi.GXContext._attach_internal(state[0])
+            cls._set_instance(state[1])
+            _tls._gxpy_tls_globals = state[2]
+            raise
+        return state
+
+    @classmethod
+    def _attach_session_internal(cls, state):
+        global _tls
+        if (gxapi.GXContext._try_get_tls_geo() is not None or
+                cls._get_instance() is not None or
+                getattr(_tls, '_gxpy_tls_globals', None) is not None):
+            raise GXException("A GX/GXpy session context is already active on the current thread.")
+        gxapi_state, instance, tls_globals = state
+        try:
+            gxapi.GXContext._attach_internal(gxapi_state)
+            cls._set_instance(instance)
+            _tls._gxpy_tls_globals = tls_globals
+        except BaseException:
+            gxapi.GXContext._detach_internal()
+            cls._set_instance(None)
+            _tls._gxpy_tls_globals = None
+            raise
+
+    @classmethod
+    def _session_context_status_internal(cls):
+        global _tls
+        return ((1 if gxapi.GXContext._try_get_tls_geo() is not None else 0) |
+                (2 if cls._get_instance() is not None else 0) |
+                (4 if getattr(_tls, '_gxpy_tls_globals', None) is not None else 0))
+
     def _log_to_file(self, *args):
 
         now = datetime.datetime.now()
@@ -713,7 +774,7 @@ class GXpyContext:
         |    10105: "MAGMAP Filtering"
         |    10106: "Grav/Mag Interpretation"
         |    10107: "Airborne Quality Control"
-        |    10108: "256-Channel Radiometric Processing"
+        |    10108: "Radiometric Processing System"
         |    10109: "Gravity and Terrain Correction"
         |    10110: "GridKnit"
         |    10111: "UXO Land"

@@ -1,4 +1,4 @@
-#  Copyright (c) 2024 Bentley Systems, Incorporated. All rights reserved.
+#  Copyright (c) 2026 Bentley Systems, Incorporated. All rights reserved.
 """
 Geosoft grid and image utilities.
 
@@ -403,8 +403,8 @@ def grid_mosaic(mosaic, grid_list, type_decorate=''):
 
         _dx = _p.get('dx')
         _dy = _p.get('dy')
-        dsx = round((p.get('x0') - _x0) / _dx)
-        dsy = round((p.get('y0') - _y0) / _dy)
+        dsx = round((_p.get('x0') - _x0) / _dx)
+        dsy = round((_p.get('y0') - _y0) / _dy)
 
         return dsx, dsy
 

@@ -506,6 +506,39 @@ class GXMESHUTIL(gxapi_cy.WrapMESHUTIL):
 
 
 
+    @classmethod
+    def apply_transformation_with_fixed_origin(cls, inputSurfaceFile, inputSurfaceName, outputSurfaceFile, outputSurfaceName, transformationMethod, x, y, z):
+        """
+        
+        Applies a transformation to a surface, see :ref:`SURFACE_TRANSFORMATION_METHOD`for available operations. The existing mesh will be preserved, and a new mesh will be created with the target name in the target file. Reprojection willbe handled automatically in the case that the coordinate systems differ.The transformation will preserve the origin of the initial surface.
+        
+        :param inputSurfaceFile:      Input surface file name
+        :param inputSurfaceName:      Input surface layer (mesh) name
+        :param outputSurfaceFile:     Output surface file name
+        :param outputSurfaceName:     Output surface layer (mesh) name
+        :param transformationMethod:  :ref:`SURFACE_TRANSFORMATION_METHOD`
+        :param x:                     X transformation component
+        :param y:                     Y transformation component
+        :param z:                     Z transformation component
+        :type  inputSurfaceFile:      str
+        :type  inputSurfaceName:      str
+        :type  outputSurfaceFile:     str
+        :type  outputSurfaceName:     str
+        :type  transformationMethod:  int
+        :type  x:                     float
+        :type  y:                     float
+        :type  z:                     float
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft Open License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic>`_
+        """
+        
+        gxapi_cy.WrapMESHUTIL._apply_transformation_with_fixed_origin(GXContext._get_tls_geo(), inputSurfaceFile.encode(), inputSurfaceName.encode(), outputSurfaceFile.encode(), outputSurfaceName.encode(), transformationMethod, x, y, z)
+        
+
+
+
 
 
 ### endblock ClassImplementation

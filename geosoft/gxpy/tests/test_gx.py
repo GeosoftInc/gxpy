@@ -1,4 +1,4 @@
-﻿#  Copyright (c) 2024 Bentley Systems, Incorporated. All rights reserved.
+﻿#  Copyright (c) 2026 Bentley Systems, Incorporated. All rights reserved.
 import unittest
 import os
 import time
@@ -66,6 +66,44 @@ class Test(GXPYTest):
 
     def test_threads_gxpy_context(self):
         self._run_threads_context(True)
+
+    def test_internal_context_transfer(self):
+        def transfer_contexts():
+            class Wrapper:
+                def __init__(self):
+                    self.destroyed = False
+
+                def _destroy(self):
+                    self.destroyed = True
+
+            notebook_wrapper = Wrapper()
+            notebook_context = geosoft.gxapi.GXContext(notebook_wrapper)
+            notebook_gxpy = object()
+            notebook_globals = gx.TLSGlobals()
+            gx.GXpyContext._set_instance(notebook_gxpy)
+            gx._tls._gxpy_tls_globals = notebook_globals
+
+            detached_state = gx.GXpyContext._detach_session_internal()
+            self.assertIsNone(geosoft.gxapi.GXContext._try_get_tls_geo())
+            self.assertFalse(gx._have_gx())
+
+            with geosoft.gxapi.GXContext(Wrapper()):
+                self.assertIsNot(geosoft.gxapi.GXContext._try_get_tls_geo(), notebook_wrapper)
+                with self.assertRaises(gx.GXException):
+                    gx.GXpyContext._attach_session_internal(detached_state)
+                self.assertIsNot(geosoft.gxapi.GXContext._try_get_tls_geo(), notebook_wrapper)
+                self.assertFalse(gx._have_gx())
+
+            gx.GXpyContext._attach_session_internal(detached_state)
+            self.assertIs(geosoft.gxapi.GXContext._try_get_tls_geo(), notebook_wrapper)
+            self.assertIs(gx._get_gx_instance(), notebook_gxpy)
+            self.assertIs(gx._get_tls_globals(), notebook_globals)
+
+            gx.GXpyContext._detach_session_internal()
+            notebook_context._release_tls_geo = False
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
+            executor.submit(transfer_contexts).result()
 
     def test_gxpy(self):
         self.start()

@@ -426,6 +426,29 @@ class GXSURFACE(gxapi_cy.WrapSURFACE):
 
 
 
+    @classmethod
+    def get_guid(cls, surface_filename, guid_string):
+        """
+        
+        Computes a CRC value for the surface and returns it as a GUID string format "{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}".
+        
+        :param surface_filename:  Geosurface file
+        :param guid_string:       GUID string returned: format "{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}"
+        :type  surface_filename:  str
+        :type  guid_string:       str_ref
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft Open License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic>`_
+
+        **Note:** In case of any type of error, the empty GUID string "{00000000-0000-0000-0000-000000000000}" is returned.
+        """
+        
+        guid_string.value = gxapi_cy.WrapSURFACE._get_guid(GXContext._get_tls_geo(), surface_filename.encode(), guid_string.value.encode())
+        
+
+
+
 
 
 ### endblock ClassImplementation

@@ -504,6 +504,32 @@ class GXDB(gxapi_cy.WrapDB):
 
 
 
+    def get_chan_description(self, chan, des):
+        """
+        
+        This method gets a channel's description
+        
+        :param chan:  Channel handle
+        :param des:   Returned description into
+        :type  chan:  int
+        :type  des:   str_ref
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft Open License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic>`_
+
+        **Note:** The channel description is stored in the "DESCRIPTION" parameter
+        of the channel reg. If no DESCRIPTION is defined, then an
+        empty string is returned.
+        The channel must be locked `DB_LOCK_READONLY <geosoft.gxapi.DB_LOCK_READONLY>` or `DB_LOCK_READWRITE <geosoft.gxapi.DB_LOCK_READWRITE>`
+        """
+        
+        des.value = self._get_chan_description(chan, des.value.encode())
+        
+
+
+
+
     def get_chan_decimal(self, chan):
         """
         
@@ -606,6 +632,32 @@ class GXDB(gxapi_cy.WrapDB):
         """
         
         label.value = self._get_chan_label(chan, label.value.encode())
+        
+
+
+
+
+    def get_chan_label_actual(self, chan, label):
+        """
+        
+        This method gets a channel's label
+        
+        :param chan:   Channel handle
+        :param label:  Returned label into
+        :type  chan:   int
+        :type  label:  str_ref
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft Open License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic>`_
+
+        **Note:** The channel label is stored in the "LABEL" parameter
+        of the channel reg.  If the setting is empty, the
+        empty string is returned.
+        The channel must be locked `DB_LOCK_READONLY <geosoft.gxapi.DB_LOCK_READONLY>` or `DB_LOCK_READWRITE <geosoft.gxapi.DB_LOCK_READWRITE>`
+        """
+        
+        label.value = self._get_chan_label_actual(chan, label.value.encode())
         
 
 
@@ -1148,6 +1200,31 @@ class GXDB(gxapi_cy.WrapDB):
         """
         
         self._set_chan_class(chan, cl.encode())
+        
+
+
+
+
+    def set_chan_description(self, chan, des):
+        """
+        
+        Set a channel description
+        
+        :param chan:  Channel handle
+        :param des:   Description
+        :type  chan:  int
+        :type  des:   str
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft Open License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic>`_
+
+        **Note:** The channel description is stored in the "DESCRIPTION" parameter
+        of the channel reg.
+        The channel must be locked `DB_LOCK_READWRITE <geosoft.gxapi.DB_LOCK_READWRITE>`
+        """
+        
+        self._set_chan_description(chan, des.encode())
         
 
 
@@ -3508,6 +3585,38 @@ class GXDB(gxapi_cy.WrapDB):
         """
         
         ret_val = self._dup_symb(symb, new_name.encode())
+        return ret_val
+
+
+
+
+    def dup_symb_no_description(self, symb, new_name):
+        """
+        
+        New Symbol by duplicating an existing symbol - skipping the 'Description' parameter, LOCKED
+        
+        :param symb:      Symbol Handle to duplicate
+        :param new_name:  Name of the New Symbol
+        :type  symb:      int
+        :type  new_name:  str
+
+        :returns:         New Symbol Handle
+        :rtype:           int
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft Open License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic>`_
+
+        **Note:** The symbol will be locked READWRITE.
+        The new name must not already exist in the database.
+        Will skip the 'Description' parameter
+
+        .. seealso::
+
+            `dup_symb_no_lock <geosoft.gxapi.GXDB.dup_symb_no_lock>`
+        """
+        
+        ret_val = self._dup_symb_no_description(symb, new_name.encode())
         return ret_val
 
 

@@ -1,4 +1,4 @@
-#  Copyright (c) 2024 Bentley Systems, Incorporated. All rights reserved.
+#  Copyright (c) 2026 Bentley Systems, Incorporated. All rights reserved.
 from . import gxapi_cy
 
 from geosoft.gxapi import GXAPIError, int_ref
@@ -51,6 +51,20 @@ class GXContext:
     def _try_get_tls_geo(cls):
         global _tls
         return getattr(_tls, '_gxa_geo', None)
+
+    @classmethod
+    def _detach_internal(cls):
+        global _tls
+        tls_geo = getattr(_tls, '_gxa_geo', None)
+        _tls._gxa_geo = None
+        return tls_geo
+
+    @classmethod
+    def _attach_internal(cls, tls_geo):
+        global _tls
+        if getattr(_tls, '_gxa_geo', None) is not None:
+            raise GXAPIError("A GXContext instance is already active on the current thread.")
+        _tls._gxa_geo = tls_geo
 
     @classmethod
     def _get_tls_geo(cls):

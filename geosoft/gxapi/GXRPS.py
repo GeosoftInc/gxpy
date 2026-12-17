@@ -92,7 +92,7 @@ class GXRPS(gxapi_cy.WrapRPS):
 
 
     @classmethod
-    def full_spectral_analysis(cls, db, line, spectral_data_channel, livetime_channel, altitude_channel, mcf_file, fit_mode, output_channel_suffix):
+    def full_spectral_analysis(cls, db, line, spectral_data_channel, livetime_channel, altitude_channel, radon_conc_channel, mcf_file, fit_mode, output_channel_suffix):
         """
         
         Apply Medusa's Full Spectral Analysis algorithm to extract the radionuclide channels from the spectral data
@@ -102,6 +102,7 @@ class GXRPS(gxapi_cy.WrapRPS):
         :param spectral_data_channel:  Spectral data channel name
         :param livetime_channel:       Livetime channel name - assumes 1.0 if left blank
         :param altitude_channel:       Altitude (e.g. radar altimeter) channel name - assumes 0 if left blank
+        :param radon_conc_channel:     Radon concentration channel name (Bq/m³)
         :param mcf_file:               MCF file
         :param fit_mode:               :ref:`RPS_FITMODE`
         :param output_channel_suffix:  Suffix for output channels
@@ -110,18 +111,30 @@ class GXRPS(gxapi_cy.WrapRPS):
         :type  spectral_data_channel:  str
         :type  livetime_channel:       str
         :type  altitude_channel:       str
+        :type  radon_conc_channel:     str
         :type  mcf_file:               str
         :type  fit_mode:               int
         :type  output_channel_suffix:  str
 
-        .. versionadded:: 2026.1.0
+        .. versionadded:: 2026.2.0
 
         **License:** `Geosoft End-User License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic>`_
 
-        **Note:** 
+        **Note:** No aircraft or cosmic background is removed: use spectra corrected by
+        `remove_spectral_background <geosoft.gxapi.GXRPS.remove_spectral_background>`.
+
+        The fitted concentrations (Bq/kg) are converted to the units of
+        `convert_to_elemental <geosoft.gxapi.GXRPS.convert_to_elemental>`: K in %, U in ppm eU and Th in ppm eTh, using
+        1 % K = 316 Bq/kg, 1 ppm eU = 12.3 Bq/kg and 1 ppm eTh = 4.1 Bq/kg (the constants
+        used to scale the MCF from cps/% and cps/ppm sensitivities). Cs-137 is written in Bq/kg.
+        The output channels' units are set accordingly.
+
+        .. seealso::
+
+            `remove_spectral_background <geosoft.gxapi.GXRPS.remove_spectral_background>`, `convert_to_elemental <geosoft.gxapi.GXRPS.convert_to_elemental>`
         """
         
-        gxapi_cy.WrapRPS._full_spectral_analysis(GXContext._get_tls_geo(), db, line, spectral_data_channel.encode(), livetime_channel.encode(), altitude_channel.encode(), mcf_file.encode(), fit_mode, output_channel_suffix.encode())
+        gxapi_cy.WrapRPS._full_spectral_analysis(GXContext._get_tls_geo(), db, line, spectral_data_channel.encode(), livetime_channel.encode(), altitude_channel.encode(), radon_conc_channel.encode(), mcf_file.encode(), fit_mode, output_channel_suffix.encode())
         
 
 
@@ -1364,36 +1377,517 @@ class GXRPS(gxapi_cy.WrapRPS):
 
 
     @classmethod
-    def stabilize_spectra(cls, db, line, data_channel, mcf_file, A1_channel, AverageSpectrum_channel, output_channel):
+    def remove_spectral_background(cls, db, line, mcf_file, aircraft_k, aircraft_u, aircraft_th, cosmic_k, cosmic_u, cosmic_th, cosmic_tc, spectral_data_channel, livetime_channel, cosmic_channel, output_spectral_data_channel):
         """
         
-        Calculate the A1 stabilization factor and output the stabilized spectra used for Full Spectrum Analysis
+        Remove the aircraft and cosmic background from spectral data
         
-        :param db:                       `GXDB <geosoft.gxapi.GXDB>` Object
-        :param line:                     Line to process (NULLSYMB for all selected lines)
-        :param data_channel:             Input (unstabilized) spectrum channel name
-        :param mcf_file:                 MCF file
-        :param A1_channel:               Output A1 factor channel name (optional, can be blank)
-        :param AverageSpectrum_channel:  Output averaged spectrum   channel name (optional, can be blank)
-        :param output_channel:           Output (stabilized) spectrum channel name
-        :type  db:                       GXDB
-        :type  line:                     int
-        :type  data_channel:             str
-        :type  mcf_file:                 str
-        :type  A1_channel:               str
-        :type  AverageSpectrum_channel:  str
-        :type  output_channel:           str
+        :param db:                            `GXDB <geosoft.gxapi.GXDB>` Object
+        :param line:                          Line to process (NULLSYMB for all selected lines)
+        :param mcf_file:                      MCF file
+        :param aircraft_k:                    Aircraft background value for potassium (cps).
+        :param aircraft_u:                    Aircraft background value for uranium (cps).
+        :param aircraft_th:                   Aircraft background value for thorium (cps).
+        :param cosmic_k:                      Cosmic stripping ratio for potassium (cps/cosmic cps).
+        :param cosmic_u:                      Cosmic stripping ratio for uranium (cps/cosmic cps).
+        :param cosmic_th:                     Cosmic stripping ratio for thorium (cps/cosmic cps).
+        :param cosmic_tc:                     Cosmic stripping ratio for total count (cps/cosmic cps).
+        :param spectral_data_channel:         Spectral data channel name
+        :param livetime_channel:              Live time channel name - assumes 1 s if left blank (ms units are converted)
+        :param cosmic_channel:                Cosmic channel name, in counts per sample like the spectrum
+        :param output_spectral_data_channel:  Output spectral data channel name (created if needed; must differ from the input)
+        :type  db:                            GXDB
+        :type  line:                          int
+        :type  mcf_file:                      str
+        :type  aircraft_k:                    float
+        :type  aircraft_u:                    float
+        :type  aircraft_th:                   float
+        :type  cosmic_k:                      float
+        :type  cosmic_u:                      float
+        :type  cosmic_th:                     float
+        :type  cosmic_tc:                     float
+        :type  spectral_data_channel:         str
+        :type  livetime_channel:              str
+        :type  cosmic_channel:                str
+        :type  output_spectral_data_channel:  str
 
-        .. versionadded:: 2026.1.0
+        .. versionadded:: 2026.2.0
 
         **License:** `Geosoft End-User License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic>`_
 
-        **Note:** Calculate the A1 stabilization factor and output the stabilized spectra used for Full Spectrum Analysis.
-        The stabilization factor is calculated on a per-line basis. 
-        The number of array elements in the output stabilized spectrum channel is less than the number of elements in the input
+        **Note:** Medusa's GamMontaj builds a cosmic background spectrum (counts per cosmic channel count) and an
+        aircraft background spectrum (cps) from the windowed coefficients, corrected so that their K, U, Th
+        and total count window sums match the coefficients. Each record of the output is
+
+           spectrum - cosmic channel * cosmic spectrum - live time * aircraft spectrum
+
+        on the energy grid of the input channel. The output keeps the input's units (counts per sample),
+        REG and energy base, and stores the coefficients in its REG. The last bin (cosmic counts) is copied
+        unchanged. Records with a dummy or non-positive live time, or a dummy cosmic value, are dummy.
+        A dummy coefficient means no background for that term.
+
+        .. seealso::
+
+            `radon_concentration_from_spectral_data <geosoft.gxapi.GXRPS.radon_concentration_from_spectral_data>`, `full_spectral_analysis <geosoft.gxapi.GXRPS.full_spectral_analysis>`
         """
         
-        gxapi_cy.WrapRPS._stabilize_spectra(GXContext._get_tls_geo(), db, line, data_channel.encode(), mcf_file.encode(), A1_channel.encode(), AverageSpectrum_channel.encode(), output_channel.encode())
+        gxapi_cy.WrapRPS._remove_spectral_background(GXContext._get_tls_geo(), db, line, mcf_file.encode(), aircraft_k, aircraft_u, aircraft_th, cosmic_k, cosmic_u, cosmic_th, cosmic_tc, spectral_data_channel.encode(), livetime_channel.encode(), cosmic_channel.encode(), output_spectral_data_channel.encode())
+        
+
+
+
+    @classmethod
+    def spectral_ratio_radon(cls, db, line, mcf_file, aircraft_k, aircraft_u, aircraft_th, cosmic_k, cosmic_u, cosmic_th, cosmic_tc, spectral_data_channel, livetime_channel, elevation_channel, cosmic_cps_channel, JurzaLLD, JurzaULD, fitMode, stack_records, va_dest):
+        """
+        
+        Compute the radon spectrum of each record with Medusa's Jurzak (peak ratio) method, for radon removal
+        
+        :param db:                     `GXDB <geosoft.gxapi.GXDB>` Object
+        :param line:                   Line to process (NULLSYMB for all selected lines)
+        :param mcf_file:               MCF file
+        :param aircraft_k:             Aircraft background value for potassium (cps).
+        :param aircraft_u:             Aircraft background value for uranium (cps).
+        :param aircraft_th:            Aircraft background value for thorium (cps).
+        :param cosmic_k:               Cosmic stripping ratio for potassium (cps/cosmic cps).
+        :param cosmic_u:               Cosmic stripping ratio for uranium (cps/cosmic cps).
+        :param cosmic_th:              Cosmic stripping ratio for thorium (cps/cosmic cps).
+        :param cosmic_tc:              Cosmic stripping ratio for total count (cps/cosmic cps).
+        :param spectral_data_channel:  Spectral data channel name
+        :param livetime_channel:       Livetime channel name - assumes 1.0 if left blank
+        :param elevation_channel:      Elevation (e.g. radar altimeter) channel name - assumes 0 if left blank
+        :param cosmic_cps_channel:     Cosmic counts per second channel name
+        :param JurzaLLD:               JurzaLLD lower energy level - assumes 265 keV if left blank
+        :param JurzaULD:               JurzaULD upper energy level - assumes 395 keV if left blank
+        :param fitMode:                Medusa GetRadon method: 1 = Jurzak peak ratio, 2 = Jurzak peak ratio with a linear baseline under the low window (352 keV peak only; the window must lie within 210 to 415 keV)
+        :param stack_records:          Number of records in the stacking window centred on each record. Even values are increased by one. Dummy, 0 or 1 = no stacking.
+        :param va_dest:                `GXVA <geosoft.gxapi.GXVA>` to receive the radon spectrum output
+        :type  db:                     GXDB
+        :type  line:                   int
+        :type  mcf_file:               str
+        :type  aircraft_k:             float
+        :type  aircraft_u:             float
+        :type  aircraft_th:            float
+        :type  cosmic_k:               float
+        :type  cosmic_u:               float
+        :type  cosmic_th:              float
+        :type  cosmic_tc:              float
+        :type  spectral_data_channel:  str
+        :type  livetime_channel:       str
+        :type  elevation_channel:      str
+        :type  cosmic_cps_channel:     str
+        :type  JurzaLLD:               int
+        :type  JurzaULD:               int
+        :type  fitMode:                int
+        :type  stack_records:          int
+        :type  va_dest:                GXVA
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft End-User License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic>`_
+
+        **Note:** Within each line, the energy-stabilized spectra, live times and cosmic counts of the records in a
+        window centred on each record are summed, and their elevations averaged, before the radon of that
+        record is derived. The window is truncated at the line ends and never crosses lines. Records with
+        a dummy spectrum or a live time <= 0 are left out of every window, and their radon spectrum is dummy.
+
+        Records whose radon concentration is <= 0 get a zero radon spectrum.
+
+        A missing or dummy live time is taken as 1 s, and a missing or dummy elevation or cosmic value as 0.
+        """
+        
+        gxapi_cy.WrapRPS._spectral_ratio_radon(GXContext._get_tls_geo(), db, line, mcf_file.encode(), aircraft_k, aircraft_u, aircraft_th, cosmic_k, cosmic_u, cosmic_th, cosmic_tc, spectral_data_channel.encode(), livetime_channel.encode(), elevation_channel.encode(), cosmic_cps_channel.encode(), JurzaLLD, JurzaULD, fitMode, stack_records, va_dest)
+        
+
+
+
+    @classmethod
+    def radon_concentration_from_windowed_data(cls, db, line, original_TC_channel, radon_removed_TC_channel, TC_start_kev, TC_end_kev, mcf_file, output_radon_conc_channel):
+        """
+        
+        Calculate radon concentration from windowed data
+        
+        :param db:                         `GXDB <geosoft.gxapi.GXDB>` Object
+        :param line:                       Line to process (NULLSYMB for all selected lines)
+        :param original_TC_channel:        Original total count (TC) channel name - before radon was removed
+        :param radon_removed_TC_channel:   Radon removed total count (TC) channel name
+        :param TC_start_kev:               Total count channel start energy (keV)
+        :param TC_end_kev:                 Total count channel end energy (keV)
+        :param mcf_file:                   MCF file
+        :param output_radon_conc_channel:  Output radon concentration channel name (Bq/m³)
+        :type  db:                         GXDB
+        :type  line:                       int
+        :type  original_TC_channel:        str
+        :type  radon_removed_TC_channel:   str
+        :type  TC_start_kev:               float
+        :type  TC_end_kev:                 float
+        :type  mcf_file:                   str
+        :type  output_radon_conc_channel:  str
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft End-User License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic>`_
+
+        **Note:** There no livetime channel specification because it is expected that the two TC channels
+        are already corrected for livetime.
+        """
+        
+        gxapi_cy.WrapRPS._radon_concentration_from_windowed_data(GXContext._get_tls_geo(), db, line, original_TC_channel.encode(), radon_removed_TC_channel.encode(), TC_start_kev, TC_end_kev, mcf_file.encode(), output_radon_conc_channel.encode())
+        
+
+
+
+    @classmethod
+    def radon_concentration_from_spectral_data(cls, db, line, mcf_file, spectral_data_channel, livetime_channel, elevation_channel, JurzaLLD, JurzaULD, fitMode, stack_records, output_radon_conc_channel):
+        """
+        
+        Apply Medusa's Jurzak method to determine the radon concentration from the spectral data
+        
+        :param db:                         `GXDB <geosoft.gxapi.GXDB>` Object
+        :param line:                       Line to process (NULLSYMB for all selected lines)
+        :param mcf_file:                   MCF file
+        :param spectral_data_channel:      Spectral data channel name
+        :param livetime_channel:           Livetime channel name - assumes 1.0 if left blank
+        :param elevation_channel:          Elevation (e.g. radar altimeter) channel name - assumes 0 if left blank
+        :param JurzaLLD:                   JurzaLLD lower energy level - assumes 265 keV if left blank
+        :param JurzaULD:                   JurzaULD upper energy level - assumes 395 keV if left blank
+        :param fitMode:                    Medusa GetRadon method: 1 = Jurzak peak ratio, 2 = Jurzak peak ratio with a linear baseline under the low window (352 keV peak only; the window must lie within 210 to 415 keV)
+        :param stack_records:              Number of records in the stacking window centred on each record. Even values are increased by one. Dummy, 0 or 1 = no stacking.
+        :param output_radon_conc_channel:  Output radon concentration channel name (Bq/m³)
+        :type  db:                         GXDB
+        :type  line:                       int
+        :type  mcf_file:                   str
+        :type  spectral_data_channel:      str
+        :type  livetime_channel:           str
+        :type  elevation_channel:          str
+        :type  JurzaLLD:                   int
+        :type  JurzaULD:                   int
+        :type  fitMode:                    int
+        :type  stack_records:              int
+        :type  output_radon_conc_channel:  str
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft End-User License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic>`_
+
+        **Note:** Within each line, the energy-stabilized spectra and live times of the records in a
+        window centred on each record are summed, and their elevations averaged, before the radon of that
+        record is derived. The window is truncated at the line ends and never crosses lines.
+
+        Radon concentrations <= 0 are written as 0. Records with a dummy spectrum or a live time <= 0
+        are left out of every window and get a dummy radon concentration. A missing or dummy live time is
+        taken as 1 s, and a missing or dummy elevation as 0.
+
+        No aircraft or cosmic background is removed: use spectra corrected by
+        `remove_spectral_background <geosoft.gxapi.GXRPS.remove_spectral_background>`.
+
+        .. seealso::
+
+            `remove_spectral_background <geosoft.gxapi.GXRPS.remove_spectral_background>`
+        """
+        
+        gxapi_cy.WrapRPS._radon_concentration_from_spectral_data(GXContext._get_tls_geo(), db, line, mcf_file.encode(), spectral_data_channel.encode(), livetime_channel.encode(), elevation_channel.encode(), JurzaLLD, JurzaULD, fitMode, stack_records, output_radon_conc_channel.encode())
+        
+
+
+
+    @classmethod
+    def get_cal_lib_overview(cls, mcl_file, lst):
+        """
+        
+        List the detector types available in an MCL (calibration library) file
+        
+        :param mcl_file:  Full path to the MCL (calibration library) file
+        :param lst:       `GXLST <geosoft.gxapi.GXLST>` to receive the detector type names
+        :type  mcl_file:  str
+        :type  lst:       GXLST
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft End-User License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic>`_
+
+        **Note:** Calls Medusa's OMjson_GetCalLibOverview via the GamMontaj wrapper.
+
+        The `GXLST <geosoft.gxapi.GXLST>` is filled with one item per detector type, with the item name and
+        value both set to the detector type name.
+
+        mcl_file must be a full file path.
+        """
+        
+        gxapi_cy.WrapRPS._get_cal_lib_overview(GXContext._get_tls_geo(), mcl_file.encode(), lst)
+        
+
+
+
+    @classmethod
+    def create_mcf(cls, descriptor, detectorType, mcl_file, SK, SU, STh, sensitivities_in_cps_per_ppm, reference_height, resolution_at_662_kev, no_of_spectral_channels, output_mcf_file):
+        """
+        
+        Generate a new MCF (Medusa Calibration File) from user-provided detector sensitivities
+        
+        :param descriptor:                    Calibration description (e.g. detector model / survey name)
+        :param detectorType:                  Type of the detector (e.g. 4x4x16_inch_CsI)
+        :param mcl_file:                      Full path to the MCL (calibration library) file for the detector class
+        :param SK:                            K-40 sensitivity
+        :param SU:                            U-238 sensitivity
+        :param STh:                           Th-232 sensitivity
+        :param sensitivities_in_cps_per_ppm:  1 if SK/SU/STh are in cps/percent (K) or cps/ppm (U, Th); 0 if cps/Bq/kg
+        :param reference_height:              Height (m, at STP) the sensitivities apply at - the nominal altitude of the height correction
+        :param resolution_at_662_kev:         Energy resolution (FWHM) at the Cs-137 662 keV peak (percent)
+        :param no_of_spectral_channels:       Number of channels in the detector MCA (e.g. 256, 512, 1024, 2048, 4096)
+        :param output_mcf_file:               Output MCF file path to write the new calibration file to
+        :type  descriptor:                    str
+        :type  detectorType:                  str
+        :type  mcl_file:                      str
+        :type  SK:                            float
+        :type  SU:                            float
+        :type  STh:                           float
+        :type  sensitivities_in_cps_per_ppm:  int
+        :type  reference_height:              float
+        :type  resolution_at_662_kev:         float
+        :type  no_of_spectral_channels:       int
+        :type  output_mcf_file:               str
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft End-User License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic>`_
+
+        **Note:** Calls Medusa's OMjson_CreateMCF via the GamMontaj wrapper. GamMontaj sets the scale factor so
+        that its K-40, U-238 and Th-232 models reproduce SK, SU and STh in their IAEA windows, on average,
+        at reference_height (rounded to whole metres). reference_height must be between 0 and the highest
+        height the detector type is calibrated for.
+
+        The resulting calibration content is written to output_mcf_file encrypted. The file can be shared
+        with other Oasis montaj users.
+
+        mcl_file and output_mcf_file must be full file paths - they are not resolved against
+        Geosoft's library/UETC search paths.
+        """
+        
+        gxapi_cy.WrapRPS._create_mcf(GXContext._get_tls_geo(), descriptor.encode(), detectorType.encode(), mcl_file.encode(), SK, SU, STh, sensitivities_in_cps_per_ppm, reference_height, resolution_at_662_kev, no_of_spectral_channels, output_mcf_file.encode())
+        
+
+
+
+    @classmethod
+    def upgrade_mcf(cls, mcf_file, detectorType, mcl_file, output_mcf_file):
+        """
+        
+        Convert a version 1 MCF file to the new OM (JSON) format
+        
+        :param mcf_file:         Full path to the version 1 MCF file
+        :param detectorType:     Type of the detector (e.g. 4x4x16_inch_CsI); must be defined in mcl_file
+        :param mcl_file:         Full path to the MCL file for the detector class
+        :param output_mcf_file:  Output MCF file path to write the upgraded calibration file to
+        :type  mcf_file:         str
+        :type  detectorType:     str
+        :type  mcl_file:         str
+        :type  output_mcf_file:  str
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft End-User License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic>`_
+
+        **Note:** Calls Medusa's OMjson_UpgradeMCF via the GamMontaj wrapper. The resulting calibration content
+        is written to output_mcf_file encrypted. The file can be shared with other Oasis montaj users.
+
+        mcf_file, mcl_file and output_mcf_file must be full file paths - they are not resolved against
+        Geosoft's library/UETC search paths.
+
+        Stabilization Conversion: the stabilization factors a0, a1 and a2 are multiplied by 10 during
+        the upgrade to convert from channel scale to keV scale.
+        """
+        
+        gxapi_cy.WrapRPS._upgrade_mcf(GXContext._get_tls_geo(), mcf_file.encode(), detectorType.encode(), mcl_file.encode(), output_mcf_file.encode())
+        
+
+
+
+    @classmethod
+    def validate_mcf_file(cls, mcf_file):
+        """
+        
+        Validate that a file is a valid MCF (Medusa Calibration File) in the new OM (version 2.0) format
+        
+        :param mcf_file:  Full path to the MCF file
+        :type  mcf_file:  str
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft End-User License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic>`_
+
+        **Note:** Raises the same error a dialog would otherwise only encounter once it actually tries to
+        use the file in a calculation (file not found, or not a valid MCF version 2.0 file - for
+        example a version 1.0 MCF that still needs to be converted with the Create or Upgrade MCF
+        dialog).
+
+        Intended to be called up-front - typically from a dialog's bValidateDialog - so the user
+        is warned immediately instead of after a full computation has already run.
+        """
+        
+        gxapi_cy.WrapRPS._validate_mcf_file(GXContext._get_tls_geo(), mcf_file.encode())
+        
+
+
+
+    @classmethod
+    def get_mcf_info(cls, mcf_file, detector_type, mca_channels, energy_range, a0, a1, a2, c0, c1, c2, scale_factor):
+        """
+        
+        Get the detector information and calibration coefficients of an MCF file
+        
+        :param mcf_file:       Full path to the MCF file
+        :param detector_type:  Detector type
+        :param mca_channels:   Number of channels in the detector MCA
+        :param energy_range:   Energy range of the calibration spectra (keV)
+        :param a0:             Energy calibration constant term (keV)
+        :param a1:             Energy calibration linear term (keV/channel)
+        :param a2:             Energy calibration quadratic term (keV/channel^2)
+        :param c0:             Resolution (FWHM) constant coefficient (MeV)
+        :param c1:             Resolution (FWHM) square-root coefficient (MeV^1/2)
+        :param c2:             Resolution (FWHM) quadratic coefficient
+        :param scale_factor:   Sensitivity scale factor
+        :type  mcf_file:       str
+        :type  detector_type:  str_ref
+        :type  mca_channels:   int_ref
+        :type  energy_range:   float_ref
+        :type  a0:             float_ref
+        :type  a1:             float_ref
+        :type  a2:             float_ref
+        :type  c0:             float_ref
+        :type  c1:             float_ref
+        :type  c2:             float_ref
+        :type  scale_factor:   float_ref
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft End-User License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic>`_
+
+        **Note:** Encrypted MCF files are decrypted in memory only. A file that is not a valid version 2 MCF
+        raises the same error as `validate_mcf_file <geosoft.gxapi.GXRPS.validate_mcf_file>`.
+
+        .. seealso::
+
+            `set_mcf_calibration <geosoft.gxapi.GXRPS.set_mcf_calibration>`
+        """
+        
+        detector_type.value, mca_channels.value, energy_range.value, a0.value, a1.value, a2.value, c0.value, c1.value, c2.value, scale_factor.value = gxapi_cy.WrapRPS._get_mcf_info(GXContext._get_tls_geo(), mcf_file.encode(), detector_type.value.encode(), mca_channels.value, energy_range.value, a0.value, a1.value, a2.value, c0.value, c1.value, c2.value, scale_factor.value)
+        
+
+
+
+    @classmethod
+    def get_mcf_preview_spectra(cls, mcf_file, a0, a1, a2, c0, c1, c2, scale_factor, codes, spectra):
+        """
+        
+        Get the K-40, U-238 and Th-232 reference spectra of an MCF file, broadened with a given calibration
+        
+        :param mcf_file:      Full path to the MCF file
+        :param a0:            Energy calibration constant term (keV)
+        :param a1:            Energy calibration linear term (keV/channel)
+        :param a2:            Energy calibration quadratic term (keV/channel^2)
+        :param c0:            Resolution (FWHM) constant coefficient (MeV)
+        :param c1:            Resolution (FWHM) square-root coefficient (MeV^1/2)
+        :param c2:            Resolution (FWHM) quadratic coefficient
+        :param scale_factor:  Sensitivity scale factor (no effect on the relative spectra)
+        :param codes:         `GXVV <geosoft.gxapi.GXVV>` to receive the nuclide code of each spectrum
+        :param spectra:       `GXVA <geosoft.gxapi.GXVA>` to receive the relative spectra (largest value 100), one row per nuclide code
+        :type  mcf_file:      str
+        :type  a0:            float
+        :type  a1:            float
+        :type  a2:            float
+        :type  c0:            float
+        :type  c1:            float
+        :type  c2:            float
+        :type  scale_factor:  float
+        :type  codes:         GXVV
+        :type  spectra:       GXVA
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft End-User License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic>`_
+
+        **Note:** Intended for previewing a calibration before it is written with `set_mcf_calibration <geosoft.gxapi.GXRPS.set_mcf_calibration>`;
+        the file itself is not changed.
+
+        The spectra are those of the lowest elevation in the file that defines any of these
+        radioelements. Each is broadened with the given energy calibration and resolution coefficients
+        (see `GXVVU.gaussian_energy_broaden <geosoft.gxapi.GXVVU.gaussian_energy_broaden>`). The spectra are relative intensities: they are scaled
+        together so that the largest value across all of them is 100, so the scale factor has no effect
+        on the result. The spectra span the energy range returned by `get_mcf_info <geosoft.gxapi.GXRPS.get_mcf_info>`.
+
+        .. seealso::
+
+            `get_mcf_info <geosoft.gxapi.GXRPS.get_mcf_info>`
+        """
+        
+        gxapi_cy.WrapRPS._get_mcf_preview_spectra(GXContext._get_tls_geo(), mcf_file.encode(), a0, a1, a2, c0, c1, c2, scale_factor, codes, spectra)
+        
+
+
+
+    @classmethod
+    def set_mcf_calibration(cls, mcf_file, a0, a1, a2, c0, c1, c2, scale_factor, output_mcf_file):
+        """
+        
+        Write a copy of an MCF file with new calibration coefficients
+        
+        :param mcf_file:         Full path to the MCF file to read
+        :param a0:               Energy calibration constant term (keV)
+        :param a1:               Energy calibration linear term (keV/channel)
+        :param a2:               Energy calibration quadratic term (keV/channel^2)
+        :param c0:               Resolution (FWHM) constant coefficient (MeV)
+        :param c1:               Resolution (FWHM) square-root coefficient (MeV^1/2)
+        :param c2:               Resolution (FWHM) quadratic coefficient
+        :param scale_factor:     Sensitivity scale factor
+        :param output_mcf_file:  Full path to the MCF file to write
+        :type  mcf_file:         str
+        :type  a0:               float
+        :type  a1:               float
+        :type  a2:               float
+        :type  c0:               float
+        :type  c1:               float
+        :type  c2:               float
+        :type  scale_factor:     float
+        :type  output_mcf_file:  str
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft End-User License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic>`_
+
+        **Note:** All other content of the file is preserved. The output is encrypted like the output of
+        `create_mcf <geosoft.gxapi.GXRPS.create_mcf>`, and may be the input file itself.
+
+        mcf_file and output_mcf_file must be full file paths.
+
+        .. seealso::
+
+            `get_mcf_info <geosoft.gxapi.GXRPS.get_mcf_info>`
+        """
+        
+        gxapi_cy.WrapRPS._set_mcf_calibration(GXContext._get_tls_geo(), mcf_file.encode(), a0, a1, a2, c0, c1, c2, scale_factor, output_mcf_file.encode())
+        
+
+
+
+    @classmethod
+    def get_mcf_nuclide_codes(cls, mcf_file, codes):
+        """
+        
+        Get the nuclide codes defined in an MCF file
+        
+        :param mcf_file:  Full path to the MCF file
+        :param codes:     `GXVV <geosoft.gxapi.GXVV>` to receive the nuclide codes, in file order
+        :type  mcf_file:  str
+        :type  codes:     GXVV
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft End-User License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic>`_
+
+        **Note:** Encrypted MCF files are decrypted in memory only.
+        """
+        
+        gxapi_cy.WrapRPS._get_mcf_nuclide_codes(GXContext._get_tls_geo(), mcf_file.encode(), codes)
         
 
 

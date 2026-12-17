@@ -774,6 +774,30 @@ class GXEDB(gxapi_cy.WrapEDB):
 
 
 
+    def scroll_to_chan(self, chan):
+        """
+        
+        Scroll the database view to the input channel.
+        
+        :param chan:  Channel symbol to show.
+        :type  chan:  int
+
+        :returns:     x - Display index of input channel on database view
+        :rtype:       int
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft Open License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic>`_
+
+        **Limitations:** May not be available while executing a command line program.
+        """
+        
+        ret_val = self._scroll_to_chan(chan)
+        return ret_val
+
+
+
+
     def channels(self):
         """
         
@@ -2772,6 +2796,27 @@ class GXEDB(gxapi_cy.WrapEDB):
         """
         
         self._load_channel_after(chan_to_move.encode(), chan_to_move_after.encode())
+        
+
+
+
+    @classmethod
+    def set_channel_finder_active(cls, isActive):
+        """
+        
+        Set the channel finder active or inactive
+        
+        :param isActive:  true to activate, false to deactivate
+        :type  isActive:  bool
+
+        .. versionadded:: 2026.2.0
+
+        **License:** `Geosoft Open License <https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic>`_
+
+        **Limitations:** May not be available while executing a command line program.
+        """
+        
+        gxapi_cy.WrapEDB._set_channel_finder_active(GXContext._get_tls_geo(), isActive)
         
 
 

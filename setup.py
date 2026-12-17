@@ -105,7 +105,7 @@ setup(
     description='Geosoft GX API module for Python',
     long_description=read('README.md'),
     author='Geosoft Inc.',
-    author_email='support@geosoft.com',
+    author_email='support@seequent.com',
     platforms=["win_amd64"],
     url='https://github.com/GeosoftInc/gxpy',
     license='BSD',
