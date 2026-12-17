@@ -6,10 +6,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>GXRPS class &#8212; Geosoft GX Python API 2026.1.0 documentation</title>
+    <title>GXRPS class &#8212; Geosoft GX Python API 2026.2.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/maki.css?v=ea9b3600" />
-    <script src="_static/documentation_options.js?v=b916904f"></script>
+    <script src="_static/documentation_options.js?v=2b694ea4"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -28,7 +28,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="genindex.html" title="General Index"
              accesskey="I">index</a></li>
-        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">GXRPS class</a></li> 
       </ul>
     </div>
@@ -44,10 +44,15 @@
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.compress_spectrum"><code class="docutils literal notranslate"><span class="pre">GXRPS.compress_spectrum()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.compton_stripping"><code class="docutils literal notranslate"><span class="pre">GXRPS.compton_stripping()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.convert_to_elemental"><code class="docutils literal notranslate"><span class="pre">GXRPS.convert_to_elemental()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXRPS.create_mcf"><code class="docutils literal notranslate"><span class="pre">GXRPS.create_mcf()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.dead_time_correction"><code class="docutils literal notranslate"><span class="pre">GXRPS.dead_time_correction()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.dead_time_correction_acq_channel"><code class="docutils literal notranslate"><span class="pre">GXRPS.dead_time_correction_acq_channel()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.dead_time_correction_acq_value"><code class="docutils literal notranslate"><span class="pre">GXRPS.dead_time_correction_acq_value()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.full_spectral_analysis"><code class="docutils literal notranslate"><span class="pre">GXRPS.full_spectral_analysis()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXRPS.get_cal_lib_overview"><code class="docutils literal notranslate"><span class="pre">GXRPS.get_cal_lib_overview()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXRPS.get_mcf_info"><code class="docutils literal notranslate"><span class="pre">GXRPS.get_mcf_info()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXRPS.get_mcf_nuclide_codes"><code class="docutils literal notranslate"><span class="pre">GXRPS.get_mcf_nuclide_codes()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXRPS.get_mcf_preview_spectra"><code class="docutils literal notranslate"><span class="pre">GXRPS.get_mcf_preview_spectra()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.is_null"><code class="docutils literal notranslate"><span class="pre">GXRPS.is_null()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.live_time_correction"><code class="docutils literal notranslate"><span class="pre">GXRPS.live_time_correction()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.live_time_correction_acq_channel"><code class="docutils literal notranslate"><span class="pre">GXRPS.live_time_correction_acq_channel()</span></code></a></li>
@@ -59,14 +64,20 @@
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.radio_element_ratios"><code class="docutils literal notranslate"><span class="pre">GXRPS.radio_element_ratios()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.radon_aircraft_cosmic_correction"><code class="docutils literal notranslate"><span class="pre">GXRPS.radon_aircraft_cosmic_correction()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.radon_background_table"><code class="docutils literal notranslate"><span class="pre">GXRPS.radon_background_table()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXRPS.radon_concentration_from_spectral_data"><code class="docutils literal notranslate"><span class="pre">GXRPS.radon_concentration_from_spectral_data()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXRPS.radon_concentration_from_windowed_data"><code class="docutils literal notranslate"><span class="pre">GXRPS.radon_concentration_from_windowed_data()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.radon_overwater_background_correction"><code class="docutils literal notranslate"><span class="pre">GXRPS.radon_overwater_background_correction()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.radon_overwater_create_background_table"><code class="docutils literal notranslate"><span class="pre">GXRPS.radon_overwater_create_background_table()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.radon_overwater_reference_channels"><code class="docutils literal notranslate"><span class="pre">GXRPS.radon_overwater_reference_channels()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.radon_upward_removal_apply"><code class="docutils literal notranslate"><span class="pre">GXRPS.radon_upward_removal_apply()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.radon_upward_removal_calculate"><code class="docutils literal notranslate"><span class="pre">GXRPS.radon_upward_removal_calculate()</span></code></a></li>
-<li><a class="reference internal" href="#geosoft.gxapi.GXRPS.stabilize_spectra"><code class="docutils literal notranslate"><span class="pre">GXRPS.stabilize_spectra()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXRPS.remove_spectral_background"><code class="docutils literal notranslate"><span class="pre">GXRPS.remove_spectral_background()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXRPS.set_mcf_calibration"><code class="docutils literal notranslate"><span class="pre">GXRPS.set_mcf_calibration()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXRPS.spectral_ratio_radon"><code class="docutils literal notranslate"><span class="pre">GXRPS.spectral_ratio_radon()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.stp_correction_from_barometric_altitude"><code class="docutils literal notranslate"><span class="pre">GXRPS.stp_correction_from_barometric_altitude()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.stp_correction_from_pressure"><code class="docutils literal notranslate"><span class="pre">GXRPS.stp_correction_from_pressure()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXRPS.upgrade_mcf"><code class="docutils literal notranslate"><span class="pre">GXRPS.upgrade_mcf()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXRPS.validate_mcf_file"><code class="docutils literal notranslate"><span class="pre">GXRPS.validate_mcf_file()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXRPS.window_spectrum_to_channel"><code class="docutils literal notranslate"><span class="pre">GXRPS.window_spectrum_to_channel()</span></code></a></li>
 </ul>
 </li>
@@ -76,7 +87,7 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.RPS_FITMODE_NON_NEGATIVE_LEAST_SQUARES"><code class="docutils literal notranslate"><span class="pre">RPS_FITMODE_NON_NEGATIVE_LEAST_SQUARES</span></code></a><ul>
-<li><a class="reference internal" href="#id26"><code class="docutils literal notranslate"><span class="pre">gxapi.RPS_FITMODE_NON_NEGATIVE_LEAST_SQUARES</span></code></a></li>
+<li><a class="reference internal" href="#id37"><code class="docutils literal notranslate"><span class="pre">gxapi.RPS_FITMODE_NON_NEGATIVE_LEAST_SQUARES</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -307,6 +318,41 @@ SensTC = Input Total Count Broad source sensitivity (units: (uR/hr))</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.create_mcf">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create_mcf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">descriptor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detectorType</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mcl_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SK</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SU</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">STh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sensitivities_in_cps_per_ppm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference_height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution_at_662_kev</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_of_spectral_channels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_mcf_file</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.create_mcf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.create_mcf" title="Link to this definition">¶</a></dt>
+<dd><p>Generate a new MCF (Medusa Calibration File) from user-provided detector sensitivities</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>descriptor</strong> (<em>str</em>) – Calibration description (e.g. detector model / survey name)</p></li>
+<li><p><strong>detectorType</strong> (<em>str</em>) – Type of the detector (e.g. 4x4x16_inch_CsI)</p></li>
+<li><p><strong>mcl_file</strong> (<em>str</em>) – Full path to the MCL (calibration library) file for the detector class</p></li>
+<li><p><strong>SK</strong> (<em>float</em>) – K-40 sensitivity</p></li>
+<li><p><strong>SU</strong> (<em>float</em>) – U-238 sensitivity</p></li>
+<li><p><strong>STh</strong> (<em>float</em>) – Th-232 sensitivity</p></li>
+<li><p><strong>sensitivities_in_cps_per_ppm</strong> (<em>int</em>) – 1 if SK/SU/STh are in cps/percent (K) or cps/ppm (U, Th); 0 if cps/Bq/kg</p></li>
+<li><p><strong>reference_height</strong> (<em>float</em>) – Height (m, at STP) the sensitivities apply at - the nominal altitude of the height correction</p></li>
+<li><p><strong>resolution_at_662_kev</strong> (<em>float</em>) – Energy resolution (FWHM) at the Cs-137 662 keV peak (percent)</p></li>
+<li><p><strong>no_of_spectral_channels</strong> (<em>int</em>) – Number of channels in the detector MCA (e.g. 256, 512, 1024, 2048, 4096)</p></li>
+<li><p><strong>output_mcf_file</strong> (<em>str</em>) – Output MCF file path to write the new calibration file to</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
+<p><strong>Note:</strong> Calls Medusa’s OMjson_CreateMCF via the GamMontaj wrapper. GamMontaj sets the scale factor so
+that its K-40, U-238 and Th-232 models reproduce SK, SU and STh in their IAEA windows, on average,
+at reference_height (rounded to whole metres). reference_height must be between 0 and the highest
+height the detector type is calibrated for.</p>
+<p>The resulting calibration content is written to output_mcf_file encrypted. The file can be shared
+with other Oasis montaj users.</p>
+<p>mcl_file and output_mcf_file must be full file paths - they are not resolved against
+Geosoft’s library/UETC search paths.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.dead_time_correction">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dead_time_correction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw_tc_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deadtime_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deadtime_corr_channel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.dead_time_correction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.dead_time_correction" title="Link to this definition">¶</a></dt>
 <dd><p>Apply the Dead-time correction to a channel for a line in a database, assumes one second per pulse.</p>
@@ -397,7 +443,7 @@ deadtime_value = dead time channel (same units as the acquisition time value)</p
 
 <dl class="py method">
 <dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.full_spectral_analysis">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">full_spectral_analysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spectral_data_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">livetime_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">altitude_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mcf_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fit_mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_channel_suffix</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.full_spectral_analysis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.full_spectral_analysis" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">full_spectral_analysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spectral_data_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">livetime_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">altitude_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radon_conc_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mcf_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fit_mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_channel_suffix</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.full_spectral_analysis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.full_spectral_analysis" title="Link to this definition">¶</a></dt>
 <dd><p>Apply Medusa’s Full Spectral Analysis algorithm to extract the radionuclide channels from the spectral data</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -407,6 +453,7 @@ deadtime_value = dead time channel (same units as the acquisition time value)</p
 <li><p><strong>spectral_data_channel</strong> (<em>str</em>) – Spectral data channel name</p></li>
 <li><p><strong>livetime_channel</strong> (<em>str</em>) – Livetime channel name - assumes 1.0 if left blank</p></li>
 <li><p><strong>altitude_channel</strong> (<em>str</em>) – Altitude (e.g. radar altimeter) channel name - assumes 0 if left blank</p></li>
+<li><p><strong>radon_conc_channel</strong> (<em>str</em>) – Radon concentration channel name (Bq/m³)</p></li>
 <li><p><strong>mcf_file</strong> (<em>str</em>) – MCF file</p></li>
 <li><p><strong>fit_mode</strong> (<em>int</em>) – <a class="reference internal" href="#rps-fitmode"><span class="std std-ref">RPS_FITMODE constants</span></a></p></li>
 <li><p><strong>output_channel_suffix</strong> (<em>str</em>) – Suffix for output channels</p></li>
@@ -414,10 +461,131 @@ deadtime_value = dead time channel (same units as the acquisition time value)</p
 </dd>
 </dl>
 <div class="versionadded">
-<p><span class="versionmodified added">Added in version 2026.1.0.</span></p>
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
 </div>
 <p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
-<p><strong>Note:</strong></p>
+<p><strong>Note:</strong> No aircraft or cosmic background is removed: use spectra corrected by
+<a class="reference internal" href="#geosoft.gxapi.GXRPS.remove_spectral_background" title="geosoft.gxapi.GXRPS.remove_spectral_background"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_spectral_background</span></code></a>.</p>
+<p>The fitted concentrations (Bq/kg) are converted to the units of
+<a class="reference internal" href="#geosoft.gxapi.GXRPS.convert_to_elemental" title="geosoft.gxapi.GXRPS.convert_to_elemental"><code class="xref py py-obj docutils literal notranslate"><span class="pre">convert_to_elemental</span></code></a>: K in %, U in ppm eU and Th in ppm eTh, using
+1 % K = 316 Bq/kg, 1 ppm eU = 12.3 Bq/kg and 1 ppm eTh = 4.1 Bq/kg (the constants
+used to scale the MCF from cps/% and cps/ppm sensitivities). Cs-137 is written in Bq/kg.
+The output channels’ units are set accordingly.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#geosoft.gxapi.GXRPS.remove_spectral_background" title="geosoft.gxapi.GXRPS.remove_spectral_background"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_spectral_background</span></code></a>, <a class="reference internal" href="#geosoft.gxapi.GXRPS.convert_to_elemental" title="geosoft.gxapi.GXRPS.convert_to_elemental"><code class="xref py py-obj docutils literal notranslate"><span class="pre">convert_to_elemental</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.get_cal_lib_overview">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_cal_lib_overview</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mcl_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lst</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.get_cal_lib_overview"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.get_cal_lib_overview" title="Link to this definition">¶</a></dt>
+<dd><p>List the detector types available in an MCL (calibration library) file</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mcl_file</strong> (<em>str</em>) – Full path to the MCL (calibration library) file</p></li>
+<li><p><strong>lst</strong> (<a class="reference internal" href="GXLST.html#geosoft.gxapi.GXLST" title="geosoft.gxapi.GXLST"><em>GXLST</em></a>) – <a class="reference internal" href="GXLST.html#geosoft.gxapi.GXLST" title="geosoft.gxapi.GXLST"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXLST</span></code></a> to receive the detector type names</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
+<p><strong>Note:</strong> Calls Medusa’s OMjson_GetCalLibOverview via the GamMontaj wrapper.</p>
+<p>The <a class="reference internal" href="GXLST.html#geosoft.gxapi.GXLST" title="geosoft.gxapi.GXLST"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXLST</span></code></a> is filled with one item per detector type, with the item name and
+value both set to the detector type name.</p>
+<p>mcl_file must be a full file path.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.get_mcf_info">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_mcf_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mcf_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mca_channels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">energy_range</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_factor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.get_mcf_info"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.get_mcf_info" title="Link to this definition">¶</a></dt>
+<dd><p>Get the detector information and calibration coefficients of an MCF file</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mcf_file</strong> (<em>str</em>) – Full path to the MCF file</p></li>
+<li><p><strong>detector_type</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.str_ref" title="geosoft.gxapi.str_ref"><em>str_ref</em></a>) – Detector type</p></li>
+<li><p><strong>mca_channels</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.int_ref" title="geosoft.gxapi.int_ref"><em>int_ref</em></a>) – Number of channels in the detector MCA</p></li>
+<li><p><strong>energy_range</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.float_ref" title="geosoft.gxapi.float_ref"><em>float_ref</em></a>) – Energy range of the calibration spectra (keV)</p></li>
+<li><p><strong>a0</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.float_ref" title="geosoft.gxapi.float_ref"><em>float_ref</em></a>) – Energy calibration constant term (keV)</p></li>
+<li><p><strong>a1</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.float_ref" title="geosoft.gxapi.float_ref"><em>float_ref</em></a>) – Energy calibration linear term (keV/channel)</p></li>
+<li><p><strong>a2</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.float_ref" title="geosoft.gxapi.float_ref"><em>float_ref</em></a>) – Energy calibration quadratic term (keV/channel^2)</p></li>
+<li><p><strong>c0</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.float_ref" title="geosoft.gxapi.float_ref"><em>float_ref</em></a>) – Resolution (FWHM) constant coefficient (MeV)</p></li>
+<li><p><strong>c1</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.float_ref" title="geosoft.gxapi.float_ref"><em>float_ref</em></a>) – Resolution (FWHM) square-root coefficient (MeV^1/2)</p></li>
+<li><p><strong>c2</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.float_ref" title="geosoft.gxapi.float_ref"><em>float_ref</em></a>) – Resolution (FWHM) quadratic coefficient</p></li>
+<li><p><strong>scale_factor</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.float_ref" title="geosoft.gxapi.float_ref"><em>float_ref</em></a>) – Sensitivity scale factor</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
+<p><strong>Note:</strong> Encrypted MCF files are decrypted in memory only. A file that is not a valid version 2 MCF
+raises the same error as <a class="reference internal" href="#geosoft.gxapi.GXRPS.validate_mcf_file" title="geosoft.gxapi.GXRPS.validate_mcf_file"><code class="xref py py-obj docutils literal notranslate"><span class="pre">validate_mcf_file</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#geosoft.gxapi.GXRPS.set_mcf_calibration" title="geosoft.gxapi.GXRPS.set_mcf_calibration"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_mcf_calibration</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.get_mcf_nuclide_codes">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_mcf_nuclide_codes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mcf_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">codes</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.get_mcf_nuclide_codes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.get_mcf_nuclide_codes" title="Link to this definition">¶</a></dt>
+<dd><p>Get the nuclide codes defined in an MCF file</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mcf_file</strong> (<em>str</em>) – Full path to the MCF file</p></li>
+<li><p><strong>codes</strong> (<a class="reference internal" href="GXVV.html#geosoft.gxapi.GXVV" title="geosoft.gxapi.GXVV"><em>GXVV</em></a>) – <a class="reference internal" href="GXVV.html#geosoft.gxapi.GXVV" title="geosoft.gxapi.GXVV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXVV</span></code></a> to receive the nuclide codes, in file order</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
+<p><strong>Note:</strong> Encrypted MCF files are decrypted in memory only.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.get_mcf_preview_spectra">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_mcf_preview_spectra</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mcf_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">codes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spectra</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.get_mcf_preview_spectra"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.get_mcf_preview_spectra" title="Link to this definition">¶</a></dt>
+<dd><p>Get the K-40, U-238 and Th-232 reference spectra of an MCF file, broadened with a given calibration</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mcf_file</strong> (<em>str</em>) – Full path to the MCF file</p></li>
+<li><p><strong>a0</strong> (<em>float</em>) – Energy calibration constant term (keV)</p></li>
+<li><p><strong>a1</strong> (<em>float</em>) – Energy calibration linear term (keV/channel)</p></li>
+<li><p><strong>a2</strong> (<em>float</em>) – Energy calibration quadratic term (keV/channel^2)</p></li>
+<li><p><strong>c0</strong> (<em>float</em>) – Resolution (FWHM) constant coefficient (MeV)</p></li>
+<li><p><strong>c1</strong> (<em>float</em>) – Resolution (FWHM) square-root coefficient (MeV^1/2)</p></li>
+<li><p><strong>c2</strong> (<em>float</em>) – Resolution (FWHM) quadratic coefficient</p></li>
+<li><p><strong>scale_factor</strong> (<em>float</em>) – Sensitivity scale factor (no effect on the relative spectra)</p></li>
+<li><p><strong>codes</strong> (<a class="reference internal" href="GXVV.html#geosoft.gxapi.GXVV" title="geosoft.gxapi.GXVV"><em>GXVV</em></a>) – <a class="reference internal" href="GXVV.html#geosoft.gxapi.GXVV" title="geosoft.gxapi.GXVV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXVV</span></code></a> to receive the nuclide code of each spectrum</p></li>
+<li><p><strong>spectra</strong> (<a class="reference internal" href="GXVA.html#geosoft.gxapi.GXVA" title="geosoft.gxapi.GXVA"><em>GXVA</em></a>) – <a class="reference internal" href="GXVA.html#geosoft.gxapi.GXVA" title="geosoft.gxapi.GXVA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXVA</span></code></a> to receive the relative spectra (largest value 100), one row per nuclide code</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
+<p><strong>Note:</strong> Intended for previewing a calibration before it is written with <a class="reference internal" href="#geosoft.gxapi.GXRPS.set_mcf_calibration" title="geosoft.gxapi.GXRPS.set_mcf_calibration"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_mcf_calibration</span></code></a>;
+the file itself is not changed.</p>
+<p>The spectra are those of the lowest elevation in the file that defines any of these
+radioelements. Each is broadened with the given energy calibration and resolution coefficients
+(see <a class="reference internal" href="GXVVU.html#geosoft.gxapi.GXVVU.gaussian_energy_broaden" title="geosoft.gxapi.GXVVU.gaussian_energy_broaden"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXVVU.gaussian_energy_broaden</span></code></a>). The spectra are relative intensities: they are scaled
+together so that the largest value across all of them is 100, so the scale factor has no effect
+on the result. The spectra span the energy range returned by <a class="reference internal" href="#geosoft.gxapi.GXRPS.get_mcf_info" title="geosoft.gxapi.GXRPS.get_mcf_info"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_mcf_info</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#geosoft.gxapi.GXRPS.get_mcf_info" title="geosoft.gxapi.GXRPS.get_mcf_info"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_mcf_info</span></code></a></p>
+</div>
 </dd></dl>
 
 <dl class="py method">
@@ -752,6 +920,71 @@ but all three should be defined for the Upward method.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.radon_concentration_from_spectral_data">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">radon_concentration_from_spectral_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mcf_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spectral_data_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">livetime_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elevation_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">JurzaLLD</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">JurzaULD</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fitMode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stack_records</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_radon_conc_channel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.radon_concentration_from_spectral_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.radon_concentration_from_spectral_data" title="Link to this definition">¶</a></dt>
+<dd><p>Apply Medusa’s Jurzak method to determine the radon concentration from the spectral data</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>db</strong> (<a class="reference internal" href="GXDB.html#geosoft.gxapi.GXDB" title="geosoft.gxapi.GXDB"><em>GXDB</em></a>) – <a class="reference internal" href="GXDB.html#geosoft.gxapi.GXDB" title="geosoft.gxapi.GXDB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXDB</span></code></a> Object</p></li>
+<li><p><strong>line</strong> (<em>int</em>) – Line to process (NULLSYMB for all selected lines)</p></li>
+<li><p><strong>mcf_file</strong> (<em>str</em>) – MCF file</p></li>
+<li><p><strong>spectral_data_channel</strong> (<em>str</em>) – Spectral data channel name</p></li>
+<li><p><strong>livetime_channel</strong> (<em>str</em>) – Livetime channel name - assumes 1.0 if left blank</p></li>
+<li><p><strong>elevation_channel</strong> (<em>str</em>) – Elevation (e.g. radar altimeter) channel name - assumes 0 if left blank</p></li>
+<li><p><strong>JurzaLLD</strong> (<em>int</em>) – JurzaLLD lower energy level - assumes 265 keV if left blank</p></li>
+<li><p><strong>JurzaULD</strong> (<em>int</em>) – JurzaULD upper energy level - assumes 395 keV if left blank</p></li>
+<li><p><strong>fitMode</strong> (<em>int</em>) – Medusa GetRadon method: 1 = Jurzak peak ratio, 2 = Jurzak peak ratio with a linear baseline under the low window (352 keV peak only; the window must lie within 210 to 415 keV)</p></li>
+<li><p><strong>stack_records</strong> (<em>int</em>) – Number of records in the stacking window centred on each record. Even values are increased by one. Dummy, 0 or 1 = no stacking.</p></li>
+<li><p><strong>output_radon_conc_channel</strong> (<em>str</em>) – Output radon concentration channel name (Bq/m³)</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
+<p><strong>Note:</strong> Within each line, the energy-stabilized spectra and live times of the records in a
+window centred on each record are summed, and their elevations averaged, before the radon of that
+record is derived. The window is truncated at the line ends and never crosses lines.</p>
+<p>Radon concentrations &lt;= 0 are written as 0. Records with a dummy spectrum or a live time &lt;= 0
+are left out of every window and get a dummy radon concentration. A missing or dummy live time is
+taken as 1 s, and a missing or dummy elevation as 0.</p>
+<p>No aircraft or cosmic background is removed: use spectra corrected by
+<a class="reference internal" href="#geosoft.gxapi.GXRPS.remove_spectral_background" title="geosoft.gxapi.GXRPS.remove_spectral_background"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_spectral_background</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#geosoft.gxapi.GXRPS.remove_spectral_background" title="geosoft.gxapi.GXRPS.remove_spectral_background"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_spectral_background</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.radon_concentration_from_windowed_data">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">radon_concentration_from_windowed_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">original_TC_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radon_removed_TC_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TC_start_kev</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TC_end_kev</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mcf_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_radon_conc_channel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.radon_concentration_from_windowed_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.radon_concentration_from_windowed_data" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate radon concentration from windowed data</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>db</strong> (<a class="reference internal" href="GXDB.html#geosoft.gxapi.GXDB" title="geosoft.gxapi.GXDB"><em>GXDB</em></a>) – <a class="reference internal" href="GXDB.html#geosoft.gxapi.GXDB" title="geosoft.gxapi.GXDB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXDB</span></code></a> Object</p></li>
+<li><p><strong>line</strong> (<em>int</em>) – Line to process (NULLSYMB for all selected lines)</p></li>
+<li><p><strong>original_TC_channel</strong> (<em>str</em>) – Original total count (TC) channel name - before radon was removed</p></li>
+<li><p><strong>radon_removed_TC_channel</strong> (<em>str</em>) – Radon removed total count (TC) channel name</p></li>
+<li><p><strong>TC_start_kev</strong> (<em>float</em>) – Total count channel start energy (keV)</p></li>
+<li><p><strong>TC_end_kev</strong> (<em>float</em>) – Total count channel end energy (keV)</p></li>
+<li><p><strong>mcf_file</strong> (<em>str</em>) – MCF file</p></li>
+<li><p><strong>output_radon_conc_channel</strong> (<em>str</em>) – Output radon concentration channel name (Bq/m³)</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
+<p><strong>Note:</strong> There no livetime channel specification because it is expected that the two TC channels
+are already corrected for livetime.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.radon_overwater_background_correction">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">radon_overwater_background_correction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K_bg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">U_bg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Th_bg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TC_bg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K_ref</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">U_ref</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Th_ref</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TC_ref</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K_rad</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">U_rad</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Th_rad</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TC_rad</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.radon_overwater_background_correction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.radon_overwater_background_correction" title="Link to this definition">¶</a></dt>
 <dd><p>Overwater Radon correction method: Calculate radon correction levels from the reference channel</p>
@@ -995,29 +1228,120 @@ A2 = Input Skyshine coefficient A2</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.stabilize_spectra">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stabilize_spectra</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mcf_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A1_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">AverageSpectrum_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_channel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.stabilize_spectra"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.stabilize_spectra" title="Link to this definition">¶</a></dt>
-<dd><p>Calculate the A1 stabilization factor and output the stabilized spectra used for Full Spectrum Analysis</p>
+<dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.remove_spectral_background">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">remove_spectral_background</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mcf_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aircraft_k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aircraft_u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aircraft_th</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cosmic_k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cosmic_u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cosmic_th</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cosmic_tc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spectral_data_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">livetime_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cosmic_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_spectral_data_channel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.remove_spectral_background"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.remove_spectral_background" title="Link to this definition">¶</a></dt>
+<dd><p>Remove the aircraft and cosmic background from spectral data</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>db</strong> (<a class="reference internal" href="GXDB.html#geosoft.gxapi.GXDB" title="geosoft.gxapi.GXDB"><em>GXDB</em></a>) – <a class="reference internal" href="GXDB.html#geosoft.gxapi.GXDB" title="geosoft.gxapi.GXDB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXDB</span></code></a> Object</p></li>
 <li><p><strong>line</strong> (<em>int</em>) – Line to process (NULLSYMB for all selected lines)</p></li>
-<li><p><strong>data_channel</strong> (<em>str</em>) – Input (unstabilized) spectrum channel name</p></li>
 <li><p><strong>mcf_file</strong> (<em>str</em>) – MCF file</p></li>
-<li><p><strong>A1_channel</strong> (<em>str</em>) – Output A1 factor channel name (optional, can be blank)</p></li>
-<li><p><strong>AverageSpectrum_channel</strong> (<em>str</em>) – Output averaged spectrum   channel name (optional, can be blank)</p></li>
-<li><p><strong>output_channel</strong> (<em>str</em>) – Output (stabilized) spectrum channel name</p></li>
+<li><p><strong>aircraft_k</strong> (<em>float</em>) – Aircraft background value for potassium (cps).</p></li>
+<li><p><strong>aircraft_u</strong> (<em>float</em>) – Aircraft background value for uranium (cps).</p></li>
+<li><p><strong>aircraft_th</strong> (<em>float</em>) – Aircraft background value for thorium (cps).</p></li>
+<li><p><strong>cosmic_k</strong> (<em>float</em>) – Cosmic stripping ratio for potassium (cps/cosmic cps).</p></li>
+<li><p><strong>cosmic_u</strong> (<em>float</em>) – Cosmic stripping ratio for uranium (cps/cosmic cps).</p></li>
+<li><p><strong>cosmic_th</strong> (<em>float</em>) – Cosmic stripping ratio for thorium (cps/cosmic cps).</p></li>
+<li><p><strong>cosmic_tc</strong> (<em>float</em>) – Cosmic stripping ratio for total count (cps/cosmic cps).</p></li>
+<li><p><strong>spectral_data_channel</strong> (<em>str</em>) – Spectral data channel name</p></li>
+<li><p><strong>livetime_channel</strong> (<em>str</em>) – Live time channel name - assumes 1 s if left blank (ms units are converted)</p></li>
+<li><p><strong>cosmic_channel</strong> (<em>str</em>) – Cosmic channel name, in counts per sample like the spectrum</p></li>
+<li><p><strong>output_spectral_data_channel</strong> (<em>str</em>) – Output spectral data channel name (created if needed; must differ from the input)</p></li>
 </ul>
 </dd>
 </dl>
 <div class="versionadded">
-<p><span class="versionmodified added">Added in version 2026.1.0.</span></p>
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
 </div>
 <p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
-<p><strong>Note:</strong> Calculate the A1 stabilization factor and output the stabilized spectra used for Full Spectrum Analysis.
-The stabilization factor is calculated on a per-line basis. 
-The number of array elements in the output stabilized spectrum channel is less than the number of elements in the input</p>
+<p><strong>Note:</strong> Medusa’s GamMontaj builds a cosmic background spectrum (counts per cosmic channel count) and an
+aircraft background spectrum (cps) from the windowed coefficients, corrected so that their K, U, Th
+and total count window sums match the coefficients. Each record of the output is</p>
+<blockquote>
+<div><p>spectrum - cosmic channel * cosmic spectrum - live time * aircraft spectrum</p>
+</div></blockquote>
+<p>on the energy grid of the input channel. The output keeps the input’s units (counts per sample),
+REG and energy base, and stores the coefficients in its REG. The last bin (cosmic counts) is copied
+unchanged. Records with a dummy or non-positive live time, or a dummy cosmic value, are dummy.
+A dummy coefficient means no background for that term.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#geosoft.gxapi.GXRPS.radon_concentration_from_spectral_data" title="geosoft.gxapi.GXRPS.radon_concentration_from_spectral_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">radon_concentration_from_spectral_data</span></code></a>, <a class="reference internal" href="#geosoft.gxapi.GXRPS.full_spectral_analysis" title="geosoft.gxapi.GXRPS.full_spectral_analysis"><code class="xref py py-obj docutils literal notranslate"><span class="pre">full_spectral_analysis</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.set_mcf_calibration">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">set_mcf_calibration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mcf_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_mcf_file</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.set_mcf_calibration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.set_mcf_calibration" title="Link to this definition">¶</a></dt>
+<dd><p>Write a copy of an MCF file with new calibration coefficients</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mcf_file</strong> (<em>str</em>) – Full path to the MCF file to read</p></li>
+<li><p><strong>a0</strong> (<em>float</em>) – Energy calibration constant term (keV)</p></li>
+<li><p><strong>a1</strong> (<em>float</em>) – Energy calibration linear term (keV/channel)</p></li>
+<li><p><strong>a2</strong> (<em>float</em>) – Energy calibration quadratic term (keV/channel^2)</p></li>
+<li><p><strong>c0</strong> (<em>float</em>) – Resolution (FWHM) constant coefficient (MeV)</p></li>
+<li><p><strong>c1</strong> (<em>float</em>) – Resolution (FWHM) square-root coefficient (MeV^1/2)</p></li>
+<li><p><strong>c2</strong> (<em>float</em>) – Resolution (FWHM) quadratic coefficient</p></li>
+<li><p><strong>scale_factor</strong> (<em>float</em>) – Sensitivity scale factor</p></li>
+<li><p><strong>output_mcf_file</strong> (<em>str</em>) – Full path to the MCF file to write</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
+<p><strong>Note:</strong> All other content of the file is preserved. The output is encrypted like the output of
+<a class="reference internal" href="#geosoft.gxapi.GXRPS.create_mcf" title="geosoft.gxapi.GXRPS.create_mcf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_mcf</span></code></a>, and may be the input file itself.</p>
+<p>mcf_file and output_mcf_file must be full file paths.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#geosoft.gxapi.GXRPS.get_mcf_info" title="geosoft.gxapi.GXRPS.get_mcf_info"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_mcf_info</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.spectral_ratio_radon">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">spectral_ratio_radon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mcf_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aircraft_k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aircraft_u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aircraft_th</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cosmic_k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cosmic_u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cosmic_th</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cosmic_tc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spectral_data_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">livetime_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elevation_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cosmic_cps_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">JurzaLLD</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">JurzaULD</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fitMode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stack_records</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">va_dest</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.spectral_ratio_radon"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.spectral_ratio_radon" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the radon spectrum of each record with Medusa’s Jurzak (peak ratio) method, for radon removal</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>db</strong> (<a class="reference internal" href="GXDB.html#geosoft.gxapi.GXDB" title="geosoft.gxapi.GXDB"><em>GXDB</em></a>) – <a class="reference internal" href="GXDB.html#geosoft.gxapi.GXDB" title="geosoft.gxapi.GXDB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXDB</span></code></a> Object</p></li>
+<li><p><strong>line</strong> (<em>int</em>) – Line to process (NULLSYMB for all selected lines)</p></li>
+<li><p><strong>mcf_file</strong> (<em>str</em>) – MCF file</p></li>
+<li><p><strong>aircraft_k</strong> (<em>float</em>) – Aircraft background value for potassium (cps).</p></li>
+<li><p><strong>aircraft_u</strong> (<em>float</em>) – Aircraft background value for uranium (cps).</p></li>
+<li><p><strong>aircraft_th</strong> (<em>float</em>) – Aircraft background value for thorium (cps).</p></li>
+<li><p><strong>cosmic_k</strong> (<em>float</em>) – Cosmic stripping ratio for potassium (cps/cosmic cps).</p></li>
+<li><p><strong>cosmic_u</strong> (<em>float</em>) – Cosmic stripping ratio for uranium (cps/cosmic cps).</p></li>
+<li><p><strong>cosmic_th</strong> (<em>float</em>) – Cosmic stripping ratio for thorium (cps/cosmic cps).</p></li>
+<li><p><strong>cosmic_tc</strong> (<em>float</em>) – Cosmic stripping ratio for total count (cps/cosmic cps).</p></li>
+<li><p><strong>spectral_data_channel</strong> (<em>str</em>) – Spectral data channel name</p></li>
+<li><p><strong>livetime_channel</strong> (<em>str</em>) – Livetime channel name - assumes 1.0 if left blank</p></li>
+<li><p><strong>elevation_channel</strong> (<em>str</em>) – Elevation (e.g. radar altimeter) channel name - assumes 0 if left blank</p></li>
+<li><p><strong>cosmic_cps_channel</strong> (<em>str</em>) – Cosmic counts per second channel name</p></li>
+<li><p><strong>JurzaLLD</strong> (<em>int</em>) – JurzaLLD lower energy level - assumes 265 keV if left blank</p></li>
+<li><p><strong>JurzaULD</strong> (<em>int</em>) – JurzaULD upper energy level - assumes 395 keV if left blank</p></li>
+<li><p><strong>fitMode</strong> (<em>int</em>) – Medusa GetRadon method: 1 = Jurzak peak ratio, 2 = Jurzak peak ratio with a linear baseline under the low window (352 keV peak only; the window must lie within 210 to 415 keV)</p></li>
+<li><p><strong>stack_records</strong> (<em>int</em>) – Number of records in the stacking window centred on each record. Even values are increased by one. Dummy, 0 or 1 = no stacking.</p></li>
+<li><p><strong>va_dest</strong> (<a class="reference internal" href="GXVA.html#geosoft.gxapi.GXVA" title="geosoft.gxapi.GXVA"><em>GXVA</em></a>) – <a class="reference internal" href="GXVA.html#geosoft.gxapi.GXVA" title="geosoft.gxapi.GXVA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXVA</span></code></a> to receive the radon spectrum output</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
+<p><strong>Note:</strong> Within each line, the energy-stabilized spectra, live times and cosmic counts of the records in a
+window centred on each record are summed, and their elevations averaged, before the radon of that
+record is derived. The window is truncated at the line ends and never crosses lines. Records with
+a dummy spectrum or a live time &lt;= 0 are left out of every window, and their radon spectrum is dummy.</p>
+<p>Records whose radon concentration is &lt;= 0 get a zero radon spectrum.</p>
+<p>A missing or dummy live time is taken as 1 s, and a missing or dummy elevation or cosmic value as 0.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1080,6 +1404,53 @@ temp = temperature channel value (degrees Celsius)</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.upgrade_mcf">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">upgrade_mcf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mcf_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detectorType</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mcl_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_mcf_file</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.upgrade_mcf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.upgrade_mcf" title="Link to this definition">¶</a></dt>
+<dd><p>Convert a version 1 MCF file to the new OM (JSON) format</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mcf_file</strong> (<em>str</em>) – Full path to the version 1 MCF file</p></li>
+<li><p><strong>detectorType</strong> (<em>str</em>) – Type of the detector (e.g. 4x4x16_inch_CsI); must be defined in mcl_file</p></li>
+<li><p><strong>mcl_file</strong> (<em>str</em>) – Full path to the MCL file for the detector class</p></li>
+<li><p><strong>output_mcf_file</strong> (<em>str</em>) – Output MCF file path to write the upgraded calibration file to</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
+<p><strong>Note:</strong> Calls Medusa’s OMjson_UpgradeMCF via the GamMontaj wrapper. The resulting calibration content
+is written to output_mcf_file encrypted. The file can be shared with other Oasis montaj users.</p>
+<p>mcf_file, mcl_file and output_mcf_file must be full file paths - they are not resolved against
+Geosoft’s library/UETC search paths.</p>
+<p>Stabilization Conversion: the stabilization factors a0, a1 and a2 are multiplied by 10 during
+the upgrade to convert from channel scale to keV scale.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.validate_mcf_file">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">validate_mcf_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mcf_file</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.validate_mcf_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.validate_mcf_file" title="Link to this definition">¶</a></dt>
+<dd><p>Validate that a file is a valid MCF (Medusa Calibration File) in the new OM (version 2.0) format</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mcf_file</strong> (<em>str</em>) – Full path to the MCF file</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
+<p><strong>Note:</strong> Raises the same error a dialog would otherwise only encounter once it actually tries to
+use the file in a calculation (file not found, or not a valid MCF version 2.0 file - for
+example a version 1.0 MCF that still needs to be converted with the Create or Upgrade MCF
+dialog).</p>
+<p>Intended to be called up-front - typically from a dialog’s bValidateDialog - so the user
+is warned immediately instead of after a full computation has already run.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="geosoft.gxapi.GXRPS.window_spectrum_to_channel">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">window_spectrum_to_channel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spectral_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_window</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_window</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel_description</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXRPS.html#GXRPS.window_spectrum_to_channel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXRPS.window_spectrum_to_channel" title="Link to this definition">¶</a></dt>
 <dd><p>Window radiometric data channel on a line in a database</p>
@@ -1129,8 +1500,8 @@ a single window ‘i’ you need to specify the range i to i+1.</p>
 <span class="sig-name descname"><span class="pre">RPS_FITMODE_NON_NEGATIVE_LEAST_SQUARES</span></span><a class="headerlink" href="#geosoft.gxapi.RPS_FITMODE_NON_NEGATIVE_LEAST_SQUARES" title="Link to this definition">¶</a></dt>
 <dd><p>Non negative least squares</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id26">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">RPS_FITMODE_NON_NEGATIVE_LEAST_SQUARES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id26" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id37">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">RPS_FITMODE_NON_NEGATIVE_LEAST_SQUARES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id37" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -1151,7 +1522,7 @@ a single window ‘i’ you need to specify the range i to i+1.</p>
         <li class="right" style="margin-right: 10px">
           <a href="genindex.html" title="General Index"
              >index</a></li>
-        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">GXRPS class</a></li> 
       </ul>
     </div>

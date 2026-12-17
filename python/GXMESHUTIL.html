@@ -6,10 +6,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>GXMESHUTIL class &#8212; Geosoft GX Python API 2026.1.0 documentation</title>
+    <title>GXMESHUTIL class &#8212; Geosoft GX Python API 2026.2.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/maki.css?v=ea9b3600" />
-    <script src="_static/documentation_options.js?v=b916904f"></script>
+    <script src="_static/documentation_options.js?v=2b694ea4"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -28,7 +28,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="genindex.html" title="General Index"
              accesskey="I">index</a></li>
-        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">GXMESHUTIL class</a></li> 
       </ul>
     </div>
@@ -41,6 +41,7 @@
 <li><a class="reference internal" href="#geosoft.gxapi.GXMESHUTIL"><code class="docutils literal notranslate"><span class="pre">GXMESHUTIL</span></code></a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.GXMESHUTIL.__init__"><code class="docutils literal notranslate"><span class="pre">GXMESHUTIL.__init__()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXMESHUTIL.apply_transformation"><code class="docutils literal notranslate"><span class="pre">GXMESHUTIL.apply_transformation()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXMESHUTIL.apply_transformation_with_fixed_origin"><code class="docutils literal notranslate"><span class="pre">GXMESHUTIL.apply_transformation_with_fixed_origin()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXMESHUTIL.clip_surface_with_extents"><code class="docutils literal notranslate"><span class="pre">GXMESHUTIL.clip_surface_with_extents()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXMESHUTIL.clip_surface_with_grid"><code class="docutils literal notranslate"><span class="pre">GXMESHUTIL.clip_surface_with_grid()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXMESHUTIL.clip_surface_with_polygon2d"><code class="docutils literal notranslate"><span class="pre">GXMESHUTIL.clip_surface_with_polygon2d()</span></code></a></li>
@@ -66,52 +67,52 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.SURFACE_CLIP_BELOW"><code class="docutils literal notranslate"><span class="pre">SURFACE_CLIP_BELOW</span></code></a><ul>
-<li><a class="reference internal" href="#id18"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_CLIP_BELOW</span></code></a></li>
+<li><a class="reference internal" href="#id21"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_CLIP_BELOW</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.SURFACE_CLIP_BOTH"><code class="docutils literal notranslate"><span class="pre">SURFACE_CLIP_BOTH</span></code></a><ul>
-<li><a class="reference internal" href="#id19"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_CLIP_BOTH</span></code></a></li>
+<li><a class="reference internal" href="#id22"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_CLIP_BOTH</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#surface-clip-status-constants">SURFACE_CLIP_STATUS constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.SURFACE_CLIP_SUCCESS"><code class="docutils literal notranslate"><span class="pre">SURFACE_CLIP_SUCCESS</span></code></a><ul>
-<li><a class="reference internal" href="#id20"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_CLIP_SUCCESS</span></code></a></li>
+<li><a class="reference internal" href="#id23"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_CLIP_SUCCESS</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.SURFACE_CLIP_SUCCESS_EMPTY"><code class="docutils literal notranslate"><span class="pre">SURFACE_CLIP_SUCCESS_EMPTY</span></code></a><ul>
-<li><a class="reference internal" href="#id21"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_CLIP_SUCCESS_EMPTY</span></code></a></li>
+<li><a class="reference internal" href="#id24"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_CLIP_SUCCESS_EMPTY</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.SURFACE_CLIP_FAIL"><code class="docutils literal notranslate"><span class="pre">SURFACE_CLIP_FAIL</span></code></a><ul>
-<li><a class="reference internal" href="#id22"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_CLIP_FAIL</span></code></a></li>
+<li><a class="reference internal" href="#id25"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_CLIP_FAIL</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#surface-projection-method-constants">SURFACE_PROJECTION_METHOD constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.SURFACE_PROJECTION_MAXIMUM"><code class="docutils literal notranslate"><span class="pre">SURFACE_PROJECTION_MAXIMUM</span></code></a><ul>
-<li><a class="reference internal" href="#id23"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_PROJECTION_MAXIMUM</span></code></a></li>
+<li><a class="reference internal" href="#id26"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_PROJECTION_MAXIMUM</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.SURFACE_PROJECTION_MINIMUM"><code class="docutils literal notranslate"><span class="pre">SURFACE_PROJECTION_MINIMUM</span></code></a><ul>
-<li><a class="reference internal" href="#id24"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_PROJECTION_MINIMUM</span></code></a></li>
+<li><a class="reference internal" href="#id27"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_PROJECTION_MINIMUM</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.SURFACE_PROJECTION_AVERAGE"><code class="docutils literal notranslate"><span class="pre">SURFACE_PROJECTION_AVERAGE</span></code></a><ul>
-<li><a class="reference internal" href="#id25"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_PROJECTION_AVERAGE</span></code></a></li>
+<li><a class="reference internal" href="#id28"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_PROJECTION_AVERAGE</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#surface-transformation-method-constants">SURFACE_TRANSFORMATION_METHOD constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.SURFACE_TRANSFORMATION_METHOD_SHIFT"><code class="docutils literal notranslate"><span class="pre">SURFACE_TRANSFORMATION_METHOD_SHIFT</span></code></a><ul>
-<li><a class="reference internal" href="#id26"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_TRANSFORMATION_METHOD_SHIFT</span></code></a></li>
+<li><a class="reference internal" href="#id29"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_TRANSFORMATION_METHOD_SHIFT</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.SURFACE_TRANSFORMATION_METHOD_SCALE"><code class="docutils literal notranslate"><span class="pre">SURFACE_TRANSFORMATION_METHOD_SCALE</span></code></a><ul>
-<li><a class="reference internal" href="#id27"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_TRANSFORMATION_METHOD_SCALE</span></code></a></li>
+<li><a class="reference internal" href="#id30"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_TRANSFORMATION_METHOD_SCALE</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -178,6 +179,30 @@
 </dl>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2021.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic">Geosoft Open License</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXMESHUTIL.apply_transformation_with_fixed_origin">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">apply_transformation_with_fixed_origin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputSurfaceFile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputSurfaceName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputSurfaceFile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputSurfaceName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transformationMethod</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXMESHUTIL.html#GXMESHUTIL.apply_transformation_with_fixed_origin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXMESHUTIL.apply_transformation_with_fixed_origin" title="Link to this definition">¶</a></dt>
+<dd><p>Applies a transformation to a surface, see :ref:<a href="#id3"><span class="problematic" id="id4">`</span></a>SURFACE_TRANSFORMATION_METHOD`for available operations. The existing mesh will be preserved, and a new mesh will be created with the target name in the target file. Reprojection willbe handled automatically in the case that the coordinate systems differ.The transformation will preserve the origin of the initial surface.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>inputSurfaceFile</strong> (<em>str</em>) – Input surface file name</p></li>
+<li><p><strong>inputSurfaceName</strong> (<em>str</em>) – Input surface layer (mesh) name</p></li>
+<li><p><strong>outputSurfaceFile</strong> (<em>str</em>) – Output surface file name</p></li>
+<li><p><strong>outputSurfaceName</strong> (<em>str</em>) – Output surface layer (mesh) name</p></li>
+<li><p><strong>transformationMethod</strong> (<em>int</em>) – <a class="reference internal" href="#surface-transformation-method"><span class="std std-ref">SURFACE_TRANSFORMATION_METHOD constants</span></a></p></li>
+<li><p><strong>x</strong> (<em>float</em>) – X transformation component</p></li>
+<li><p><strong>y</strong> (<em>float</em>) – Y transformation component</p></li>
+<li><p><strong>z</strong> (<em>float</em>) – Z transformation component</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
 </div>
 <p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic">Geosoft Open License</a></p>
 </dd></dl>
@@ -577,8 +602,8 @@
 <span class="sig-name descname"><span class="pre">SURFACE_CLIP_BELOW</span></span><a class="headerlink" href="#geosoft.gxapi.SURFACE_CLIP_BELOW" title="Link to this definition">¶</a></dt>
 <dd><p>Output the surface item below clipper surface</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id18">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_CLIP_BELOW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id18" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id21">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_CLIP_BELOW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id21" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -588,8 +613,8 @@
 <span class="sig-name descname"><span class="pre">SURFACE_CLIP_BOTH</span></span><a class="headerlink" href="#geosoft.gxapi.SURFACE_CLIP_BOTH" title="Link to this definition">¶</a></dt>
 <dd><p>Output the surface items both above &amp; below the clipper surface</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id19">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_CLIP_BOTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id19" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id22">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_CLIP_BOTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id22" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -603,8 +628,8 @@
 <span class="sig-name descname"><span class="pre">SURFACE_CLIP_SUCCESS</span></span><a class="headerlink" href="#geosoft.gxapi.SURFACE_CLIP_SUCCESS" title="Link to this definition">¶</a></dt>
 <dd><p>Surface clipping successful</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id20">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_CLIP_SUCCESS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id20" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id23">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_CLIP_SUCCESS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id23" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -614,8 +639,8 @@
 <span class="sig-name descname"><span class="pre">SURFACE_CLIP_SUCCESS_EMPTY</span></span><a class="headerlink" href="#geosoft.gxapi.SURFACE_CLIP_SUCCESS_EMPTY" title="Link to this definition">¶</a></dt>
 <dd><p>Surface clipping successful, but with empty output</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id21">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_CLIP_SUCCESS_EMPTY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id21" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id24">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_CLIP_SUCCESS_EMPTY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id24" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -625,8 +650,8 @@
 <span class="sig-name descname"><span class="pre">SURFACE_CLIP_FAIL</span></span><a class="headerlink" href="#geosoft.gxapi.SURFACE_CLIP_FAIL" title="Link to this definition">¶</a></dt>
 <dd><p>Surface clipping fail</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id22">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_CLIP_FAIL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id22" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id25">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_CLIP_FAIL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id25" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -640,8 +665,8 @@
 <span class="sig-name descname"><span class="pre">SURFACE_PROJECTION_MAXIMUM</span></span><a class="headerlink" href="#geosoft.gxapi.SURFACE_PROJECTION_MAXIMUM" title="Link to this definition">¶</a></dt>
 <dd><p>Maximum value: first intersection from the top</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id23">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_PROJECTION_MAXIMUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id23" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id26">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_PROJECTION_MAXIMUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id26" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -651,8 +676,8 @@
 <span class="sig-name descname"><span class="pre">SURFACE_PROJECTION_MINIMUM</span></span><a class="headerlink" href="#geosoft.gxapi.SURFACE_PROJECTION_MINIMUM" title="Link to this definition">¶</a></dt>
 <dd><p>Minimum value: first intersection from the bottom</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id24">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_PROJECTION_MINIMUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id24" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id27">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_PROJECTION_MINIMUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id27" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -662,8 +687,8 @@
 <span class="sig-name descname"><span class="pre">SURFACE_PROJECTION_AVERAGE</span></span><a class="headerlink" href="#geosoft.gxapi.SURFACE_PROJECTION_AVERAGE" title="Link to this definition">¶</a></dt>
 <dd><p>Average value: all intersections</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id25">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_PROJECTION_AVERAGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id25" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id28">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_PROJECTION_AVERAGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id28" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -677,8 +702,8 @@
 <span class="sig-name descname"><span class="pre">SURFACE_TRANSFORMATION_METHOD_SHIFT</span></span><a class="headerlink" href="#geosoft.gxapi.SURFACE_TRANSFORMATION_METHOD_SHIFT" title="Link to this definition">¶</a></dt>
 <dd><p>Transforms the surface by shifting it, provided dX, dY, dZ</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id26">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_TRANSFORMATION_METHOD_SHIFT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id26" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id29">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_TRANSFORMATION_METHOD_SHIFT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id29" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -688,8 +713,8 @@
 <span class="sig-name descname"><span class="pre">SURFACE_TRANSFORMATION_METHOD_SCALE</span></span><a class="headerlink" href="#geosoft.gxapi.SURFACE_TRANSFORMATION_METHOD_SCALE" title="Link to this definition">¶</a></dt>
 <dd><p>Transforms the surface by scaling it, provided sX, sY, sZ</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id27">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_TRANSFORMATION_METHOD_SCALE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id27" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id30">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_TRANSFORMATION_METHOD_SCALE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id30" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -710,7 +735,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="genindex.html" title="General Index"
              >index</a></li>
-        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">GXMESHUTIL class</a></li> 
       </ul>
     </div>

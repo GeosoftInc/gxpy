@@ -6,10 +6,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>GXEDB class &#8212; Geosoft GX Python API 2026.1.0 documentation</title>
+    <title>GXEDB class &#8212; Geosoft GX Python API 2026.2.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/maki.css?v=ea9b3600" />
-    <script src="_static/documentation_options.js?v=b916904f"></script>
+    <script src="_static/documentation_options.js?v=2b694ea4"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -28,7 +28,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="genindex.html" title="General Index"
              accesskey="I">index</a></li>
-        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">GXEDB class</a></li> 
       </ul>
     </div>
@@ -120,6 +120,8 @@
 <li><a class="reference internal" href="#geosoft.gxapi.GXEDB.remove_profile"><code class="docutils literal notranslate"><span class="pre">GXEDB.remove_profile()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXEDB.run_channel_maker"><code class="docutils literal notranslate"><span class="pre">GXEDB.run_channel_maker()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXEDB.run_channel_makers"><code class="docutils literal notranslate"><span class="pre">GXEDB.run_channel_makers()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXEDB.scroll_to_chan"><code class="docutils literal notranslate"><span class="pre">GXEDB.scroll_to_chan()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXEDB.set_channel_finder_active"><code class="docutils literal notranslate"><span class="pre">GXEDB.set_channel_finder_active()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXEDB.set_cur_line"><code class="docutils literal notranslate"><span class="pre">GXEDB.set_cur_line()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXEDB.set_cur_line_no_message"><code class="docutils literal notranslate"><span class="pre">GXEDB.set_cur_line_no_message()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXEDB.set_cur_mark"><code class="docutils literal notranslate"><span class="pre">GXEDB.set_cur_mark()</span></code></a></li>
@@ -158,168 +160,168 @@
 </li>
 <li><a class="reference internal" href="#edb-path-constants">EDB_PATH constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PATH_FULL"><code class="docutils literal notranslate"><span class="pre">EDB_PATH_FULL</span></code></a><ul>
-<li><a class="reference internal" href="#id105"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PATH_FULL</span></code></a></li>
+<li><a class="reference internal" href="#id107"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PATH_FULL</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PATH_DIR"><code class="docutils literal notranslate"><span class="pre">EDB_PATH_DIR</span></code></a><ul>
-<li><a class="reference internal" href="#id106"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PATH_DIR</span></code></a></li>
+<li><a class="reference internal" href="#id108"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PATH_DIR</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PATH_NAME_EXT"><code class="docutils literal notranslate"><span class="pre">EDB_PATH_NAME_EXT</span></code></a><ul>
-<li><a class="reference internal" href="#id107"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PATH_NAME_EXT</span></code></a></li>
+<li><a class="reference internal" href="#id109"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PATH_NAME_EXT</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PATH_NAME"><code class="docutils literal notranslate"><span class="pre">EDB_PATH_NAME</span></code></a><ul>
-<li><a class="reference internal" href="#id108"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PATH_NAME</span></code></a></li>
+<li><a class="reference internal" href="#id110"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PATH_NAME</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#edb-prof-constants">EDB_PROF constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_I_CHANNEL"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_I_CHANNEL</span></code></a><ul>
-<li><a class="reference internal" href="#id109"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_CHANNEL</span></code></a></li>
+<li><a class="reference internal" href="#id111"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_CHANNEL</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_I_LINE_STYLE"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_I_LINE_STYLE</span></code></a><ul>
-<li><a class="reference internal" href="#id110"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_LINE_STYLE</span></code></a></li>
+<li><a class="reference internal" href="#id112"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_LINE_STYLE</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_I_LINE_WEIGHT"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_I_LINE_WEIGHT</span></code></a><ul>
-<li><a class="reference internal" href="#id111"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_LINE_WEIGHT</span></code></a></li>
+<li><a class="reference internal" href="#id113"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_LINE_WEIGHT</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_I_SYMBOL"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_I_SYMBOL</span></code></a><ul>
-<li><a class="reference internal" href="#id112"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_SYMBOL</span></code></a></li>
+<li><a class="reference internal" href="#id114"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_SYMBOL</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_I_SYMBOL_WEIGHT"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_I_SYMBOL_WEIGHT</span></code></a><ul>
-<li><a class="reference internal" href="#id113"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_SYMBOL_WEIGHT</span></code></a></li>
+<li><a class="reference internal" href="#id115"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_SYMBOL_WEIGHT</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_I_COLOR"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_I_COLOR</span></code></a><ul>
-<li><a class="reference internal" href="#id114"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_COLOR</span></code></a></li>
+<li><a class="reference internal" href="#id116"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_COLOR</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_I_WRAP"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_I_WRAP</span></code></a><ul>
-<li><a class="reference internal" href="#id115"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_WRAP</span></code></a></li>
+<li><a class="reference internal" href="#id117"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_WRAP</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_I_BREAK_ON_DUMMY"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_I_BREAK_ON_DUMMY</span></code></a><ul>
-<li><a class="reference internal" href="#id116"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_BREAK_ON_DUMMY</span></code></a></li>
+<li><a class="reference internal" href="#id118"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_BREAK_ON_DUMMY</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_I_GRID_LINE"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_I_GRID_LINE</span></code></a><ul>
-<li><a class="reference internal" href="#id117"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_GRID_LINE</span></code></a></li>
+<li><a class="reference internal" href="#id119"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_GRID_LINE</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_R_GRID_LINE_INTERVAL"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_R_GRID_LINE_INTERVAL</span></code></a><ul>
-<li><a class="reference internal" href="#id118"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_R_GRID_LINE_INTERVAL</span></code></a></li>
+<li><a class="reference internal" href="#id120"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_R_GRID_LINE_INTERVAL</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_I_LOG"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_I_LOG</span></code></a><ul>
-<li><a class="reference internal" href="#id119"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_LOG</span></code></a></li>
+<li><a class="reference internal" href="#id121"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_LOG</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_R_LOG_MINIMUM"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_R_LOG_MINIMUM</span></code></a><ul>
-<li><a class="reference internal" href="#id120"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_R_LOG_MINIMUM</span></code></a></li>
+<li><a class="reference internal" href="#id122"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_R_LOG_MINIMUM</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_I_SAMESCALE"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_I_SAMESCALE</span></code></a><ul>
-<li><a class="reference internal" href="#id121"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_SAMESCALE</span></code></a></li>
+<li><a class="reference internal" href="#id123"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_SAMESCALE</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_I_SOURCELINE"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_I_SOURCELINE</span></code></a><ul>
-<li><a class="reference internal" href="#id122"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_SOURCELINE</span></code></a></li>
+<li><a class="reference internal" href="#id124"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_SOURCELINE</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_I_SCALEOPTION"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_I_SCALEOPTION</span></code></a><ul>
-<li><a class="reference internal" href="#id123"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_SCALEOPTION</span></code></a></li>
+<li><a class="reference internal" href="#id125"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_SCALEOPTION</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROF_I_SAMERANGE"><code class="docutils literal notranslate"><span class="pre">EDB_PROF_I_SAMERANGE</span></code></a><ul>
-<li><a class="reference internal" href="#id124"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_SAMERANGE</span></code></a></li>
+<li><a class="reference internal" href="#id126"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROF_I_SAMERANGE</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#edb-profile-scale-constants">EDB_PROFILE_SCALE constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROFILE_SCALE_LINEAR"><code class="docutils literal notranslate"><span class="pre">EDB_PROFILE_SCALE_LINEAR</span></code></a><ul>
-<li><a class="reference internal" href="#id125"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROFILE_SCALE_LINEAR</span></code></a></li>
+<li><a class="reference internal" href="#id127"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROFILE_SCALE_LINEAR</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROFILE_SCALE_LOG"><code class="docutils literal notranslate"><span class="pre">EDB_PROFILE_SCALE_LOG</span></code></a><ul>
-<li><a class="reference internal" href="#id126"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROFILE_SCALE_LOG</span></code></a></li>
+<li><a class="reference internal" href="#id128"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROFILE_SCALE_LOG</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_PROFILE_SCALE_LOGLINEAR"><code class="docutils literal notranslate"><span class="pre">EDB_PROFILE_SCALE_LOGLINEAR</span></code></a><ul>
-<li><a class="reference internal" href="#id127"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROFILE_SCALE_LOGLINEAR</span></code></a></li>
+<li><a class="reference internal" href="#id129"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_PROFILE_SCALE_LOGLINEAR</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#edb-remove-constants">EDB_REMOVE constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_REMOVE_SAVE"><code class="docutils literal notranslate"><span class="pre">EDB_REMOVE_SAVE</span></code></a><ul>
-<li><a class="reference internal" href="#id128"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_REMOVE_SAVE</span></code></a></li>
+<li><a class="reference internal" href="#id130"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_REMOVE_SAVE</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_REMOVE_PROMPT"><code class="docutils literal notranslate"><span class="pre">EDB_REMOVE_PROMPT</span></code></a><ul>
-<li><a class="reference internal" href="#id129"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_REMOVE_PROMPT</span></code></a></li>
+<li><a class="reference internal" href="#id131"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_REMOVE_PROMPT</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_REMOVE_DISCARD"><code class="docutils literal notranslate"><span class="pre">EDB_REMOVE_DISCARD</span></code></a><ul>
-<li><a class="reference internal" href="#id130"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_REMOVE_DISCARD</span></code></a></li>
+<li><a class="reference internal" href="#id132"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_REMOVE_DISCARD</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#edb-unload-constants">EDB_UNLOAD constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_UNLOAD_NO_PROMPT"><code class="docutils literal notranslate"><span class="pre">EDB_UNLOAD_NO_PROMPT</span></code></a><ul>
-<li><a class="reference internal" href="#id131"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_UNLOAD_NO_PROMPT</span></code></a></li>
+<li><a class="reference internal" href="#id133"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_UNLOAD_NO_PROMPT</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_UNLOAD_SINGLE_PROMPT"><code class="docutils literal notranslate"><span class="pre">EDB_UNLOAD_SINGLE_PROMPT</span></code></a><ul>
-<li><a class="reference internal" href="#id132"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_UNLOAD_SINGLE_PROMPT</span></code></a></li>
+<li><a class="reference internal" href="#id134"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_UNLOAD_SINGLE_PROMPT</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_UNLOAD_MULTI_PROMPT"><code class="docutils literal notranslate"><span class="pre">EDB_UNLOAD_MULTI_PROMPT</span></code></a><ul>
-<li><a class="reference internal" href="#id133"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_UNLOAD_MULTI_PROMPT</span></code></a></li>
+<li><a class="reference internal" href="#id135"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_UNLOAD_MULTI_PROMPT</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#edb-window-position-constants">EDB_WINDOW_POSITION constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_WINDOW_POSITION_DOCKED"><code class="docutils literal notranslate"><span class="pre">EDB_WINDOW_POSITION_DOCKED</span></code></a><ul>
-<li><a class="reference internal" href="#id134"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_WINDOW_POSITION_DOCKED</span></code></a></li>
+<li><a class="reference internal" href="#id136"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_WINDOW_POSITION_DOCKED</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_WINDOW_POSITION_FLOATING"><code class="docutils literal notranslate"><span class="pre">EDB_WINDOW_POSITION_FLOATING</span></code></a><ul>
-<li><a class="reference internal" href="#id135"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_WINDOW_POSITION_FLOATING</span></code></a></li>
+<li><a class="reference internal" href="#id137"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_WINDOW_POSITION_FLOATING</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#edb-window-state-constants">EDB_WINDOW_STATE constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_WINDOW_RESTORE"><code class="docutils literal notranslate"><span class="pre">EDB_WINDOW_RESTORE</span></code></a><ul>
-<li><a class="reference internal" href="#id136"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_WINDOW_RESTORE</span></code></a></li>
+<li><a class="reference internal" href="#id138"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_WINDOW_RESTORE</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_WINDOW_MINIMIZE"><code class="docutils literal notranslate"><span class="pre">EDB_WINDOW_MINIMIZE</span></code></a><ul>
-<li><a class="reference internal" href="#id137"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_WINDOW_MINIMIZE</span></code></a></li>
+<li><a class="reference internal" href="#id139"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_WINDOW_MINIMIZE</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_WINDOW_MAXIMIZE"><code class="docutils literal notranslate"><span class="pre">EDB_WINDOW_MAXIMIZE</span></code></a><ul>
-<li><a class="reference internal" href="#id138"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_WINDOW_MAXIMIZE</span></code></a></li>
+<li><a class="reference internal" href="#id140"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_WINDOW_MAXIMIZE</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#edb-yaxis-direction-constants">EDB_YAXIS_DIRECTION constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_YAXIS_NORMAL"><code class="docutils literal notranslate"><span class="pre">EDB_YAXIS_NORMAL</span></code></a><ul>
-<li><a class="reference internal" href="#id139"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_YAXIS_NORMAL</span></code></a></li>
+<li><a class="reference internal" href="#id141"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_YAXIS_NORMAL</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.EDB_YAXIS_INVERTED"><code class="docutils literal notranslate"><span class="pre">EDB_YAXIS_INVERTED</span></code></a><ul>
-<li><a class="reference internal" href="#id140"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_YAXIS_INVERTED</span></code></a></li>
+<li><a class="reference internal" href="#id142"><code class="docutils literal notranslate"><span class="pre">gxapi.EDB_YAXIS_INVERTED</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -716,7 +718,7 @@ on X,Y and Z and their projection.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Currently channel symbol.
-<a class="reference internal" href="GXDB.html#id290" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> if the mark is not in a channel.</p>
+<a class="reference internal" href="GXDB.html#id294" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> if the mark is not in a channel.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>int</p>
@@ -791,7 +793,7 @@ at the current fid (if available).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Currently displayed line symbol.
-<a class="reference internal" href="GXDB.html#id290" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> if no line displayed.</p>
+<a class="reference internal" href="GXDB.html#id294" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> if no line displayed.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>int</p>
@@ -1056,7 +1058,7 @@ Terminates GX if there was an error.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The next line symbol of currently displayed line.
-<a class="reference internal" href="GXDB.html#id290" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> if no line displayed.</p>
+<a class="reference internal" href="GXDB.html#id294" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> if no line displayed.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>int</p>
@@ -1076,7 +1078,7 @@ Terminates GX if there was an error.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The previous line symbol of currently displayed line.
-<a class="reference internal" href="GXDB.html#id290" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> if no line displayed.</p>
+<a class="reference internal" href="GXDB.html#id294" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> if no line displayed.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>int</p>
@@ -1150,7 +1152,7 @@ Terminates GX if there was an error.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>min_x</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.float_ref" title="geosoft.gxapi.float_ref"><em>float_ref</em></a>) – Minimum x</p></li>
 <li><p><strong>max_x</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.float_ref" title="geosoft.gxapi.float_ref"><em>float_ref</em></a>) – Maximum x</p></li>
-<li><p><strong>ph_chan_x</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.int_ref" title="geosoft.gxapi.int_ref"><em>int_ref</em></a>) – X axis channel, <a class="reference internal" href="GXDB.html#id290" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> if none</p></li>
+<li><p><strong>ph_chan_x</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.int_ref" title="geosoft.gxapi.int_ref"><em>int_ref</em></a>) – X axis channel, <a class="reference internal" href="GXDB.html#id294" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> if none</p></li>
 </ul>
 </dd>
 </dl>
@@ -2010,7 +2012,7 @@ is not supported in current version of Oasis montaj.</p>
 <p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic">Geosoft Open License</a></p>
 <p><strong>Limitations:</strong> May not be available while executing a command line program.</p>
 <p><strong>Note:</strong> Returns info on loaded channels and profiles for a given line.
-You can use <a class="reference internal" href="GXDB.html#id290" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> to get the line view info from normal lines,
+You can use <a class="reference internal" href="GXDB.html#id294" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> to get the line view info from normal lines,
 since the info is the same for all “regular” lines.
 A typical usage would be to call <a class="reference internal" href="#geosoft.gxapi.GXEDB.read_data_view_bf" title="geosoft.gxapi.GXEDB.read_data_view_bf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">read_data_view_bf</span></code></a> to get view
 info from one database, and then call <a class="reference internal" href="#geosoft.gxapi.GXEDB.write_data_view_bf" title="geosoft.gxapi.GXEDB.write_data_view_bf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">write_data_view_bf</span></code></a> to
@@ -2080,6 +2082,44 @@ error if the channel does not exist.</p>
 <p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic">Geosoft Open License</a></p>
 <p><strong>Limitations:</strong> May not be available while executing a command line program.</p>
 <p><strong>Note:</strong> Skips channels without makers.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXEDB.scroll_to_chan">
+<span class="sig-name descname"><span class="pre">scroll_to_chan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chan</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXEDB.html#GXEDB.scroll_to_chan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXEDB.scroll_to_chan" title="Link to this definition">¶</a></dt>
+<dd><p>Scroll the database view to the input channel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>chan</strong> (<em>int</em>) – Channel symbol to show.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>x - Display index of input channel on database view</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic">Geosoft Open License</a></p>
+<p><strong>Limitations:</strong> May not be available while executing a command line program.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXEDB.set_channel_finder_active">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">set_channel_finder_active</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isActive</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXEDB.html#GXEDB.set_channel_finder_active"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXEDB.set_channel_finder_active" title="Link to this definition">¶</a></dt>
+<dd><p>Set the channel finder active or inactive</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>isActive</strong> (<em>bool</em>) – true to activate, false to deactivate</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic">Geosoft Open License</a></p>
+<p><strong>Limitations:</strong> May not be available while executing a command line program.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -2184,7 +2224,7 @@ error if the channel does not exist.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>min_x</strong> (<em>float</em>) – Minimum x, <a class="reference internal" href="GXGEOSOFT.html#id5" title="geosoft.gxapi.rDUMMY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rDUMMY</span></code></a> for data minimum</p></li>
 <li><p><strong>max_x</strong> (<em>float</em>) – Maximum x, <a class="reference internal" href="GXGEOSOFT.html#id5" title="geosoft.gxapi.rDUMMY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rDUMMY</span></code></a> for data maximum</p></li>
-<li><p><strong>x_ch</strong> (<em>int</em>) – X axis channel, <a class="reference internal" href="GXDB.html#id290" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> to use fids</p></li>
+<li><p><strong>x_ch</strong> (<em>int</em>) – X axis channel, <a class="reference internal" href="GXDB.html#id294" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> to use fids</p></li>
 </ul>
 </dd>
 </dl>
@@ -2543,9 +2583,9 @@ loaded nothing happens.</p>
 <p><strong>Limitations:</strong> May not be available while executing a command line program.</p>
 <p><strong>Note:</strong> If the database is not loaded, nothing happens.
 The user can be prompted to save before unloading.
-If <a class="reference internal" href="#id131" title="geosoft.gxapi.EDB_UNLOAD_NO_PROMPT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EDB_UNLOAD_NO_PROMPT</span></code></a>, data is always saved.
+If <a class="reference internal" href="#id133" title="geosoft.gxapi.EDB_UNLOAD_NO_PROMPT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EDB_UNLOAD_NO_PROMPT</span></code></a>, data is always saved.
 EDB_UNLOAD_MULTIPROMPT is now obsolete and
-is equivalent to <a class="reference internal" href="#id132" title="geosoft.gxapi.EDB_UNLOAD_SINGLE_PROMPT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EDB_UNLOAD_SINGLE_PROMPT</span></code></a>.</p>
+is equivalent to <a class="reference internal" href="#id134" title="geosoft.gxapi.EDB_UNLOAD_SINGLE_PROMPT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EDB_UNLOAD_SINGLE_PROMPT</span></code></a>.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -2602,7 +2642,7 @@ is equivalent to <a class="reference internal" href="#id132" title="geosoft.gxap
 <p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic">Geosoft Open License</a></p>
 <p><strong>Limitations:</strong> May not be available while executing a command line program.</p>
 <p><strong>Note:</strong> Set info on loaded channels and profiles for a given line.
-You can use <a class="reference internal" href="GXDB.html#id290" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> to get the line view info from normal lines,
+You can use <a class="reference internal" href="GXDB.html#id294" title="geosoft.gxapi.NULLSYMB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NULLSYMB</span></code></a> to get the line view info from normal lines,
 since the info is the same for all “regular” lines.
 A typical usage would be to call <a class="reference internal" href="#geosoft.gxapi.GXEDB.read_data_view_bf" title="geosoft.gxapi.GXEDB.read_data_view_bf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">read_data_view_bf</span></code></a> to get view
 info from one database, and then call <a class="reference internal" href="#geosoft.gxapi.GXEDB.write_data_view_bf" title="geosoft.gxapi.GXEDB.write_data_view_bf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">write_data_view_bf</span></code></a> to
@@ -2634,8 +2674,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PATH_FULL</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PATH_FULL" title="Link to this definition">¶</a></dt>
 <dd><p>d:\directory\file.gdb</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id105">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PATH_FULL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id105" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id107">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PATH_FULL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id107" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2645,8 +2685,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PATH_DIR</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PATH_DIR" title="Link to this definition">¶</a></dt>
 <dd><p>\directory\file.gdb</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id106">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PATH_DIR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id106" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id108">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PATH_DIR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id108" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2656,8 +2696,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PATH_NAME_EXT</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PATH_NAME_EXT" title="Link to this definition">¶</a></dt>
 <dd><p>File.gdb</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id107">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PATH_NAME_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id107" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id109">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PATH_NAME_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id109" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2667,8 +2707,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PATH_NAME</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PATH_NAME" title="Link to this definition">¶</a></dt>
 <dd><p>File</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id108">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PATH_NAME</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id108" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id110">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PATH_NAME</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id110" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2682,8 +2722,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PROF_I_CHANNEL</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PROF_I_CHANNEL" title="Link to this definition">¶</a></dt>
 <dd><p>DB_SYMB</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id109">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_CHANNEL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id109" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id111">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_CHANNEL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id111" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2696,8 +2736,8 @@ load this information into another database.</p>
 2 - long dash
 3 - short dash</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id110">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_LINE_STYLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id110" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id112">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_LINE_STYLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id112" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2710,8 +2750,8 @@ load this information into another database.</p>
 2 - medium
 3 - heavy</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id111">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_LINE_WEIGHT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id111" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id113">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_LINE_WEIGHT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id113" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2727,8 +2767,8 @@ load this information into another database.</p>
 5 - x
 6 - +</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id112">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_SYMBOL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id112" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id114">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_SYMBOL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id114" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2739,8 +2779,8 @@ load this information into another database.</p>
 <dd><p>0 - normal
 1 - large</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id113">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_SYMBOL_WEIGHT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#id113" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id115">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_SYMBOL_WEIGHT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#id115" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2750,8 +2790,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PROF_I_COLOR</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PROF_I_COLOR" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="GXMVIEW.html#geosoft.gxapi.GXMVIEW" title="geosoft.gxapi.GXMVIEW"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXMVIEW</span></code></a> Color Value</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id114">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_COLOR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#id114" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id116">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_COLOR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#id116" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2761,8 +2801,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PROF_I_WRAP</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PROF_I_WRAP" title="Link to this definition">¶</a></dt>
 <dd><p>0-no, 1-yes</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id115">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_WRAP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#id115" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id117">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_WRAP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#id117" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2772,8 +2812,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PROF_I_BREAK_ON_DUMMY</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PROF_I_BREAK_ON_DUMMY" title="Link to this definition">¶</a></dt>
 <dd><p>0-no, 1-yes</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id116">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_BREAK_ON_DUMMY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#id116" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id118">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_BREAK_ON_DUMMY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#id118" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2783,8 +2823,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PROF_I_GRID_LINE</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PROF_I_GRID_LINE" title="Link to this definition">¶</a></dt>
 <dd><p>0-no, 1-yes</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id117">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_GRID_LINE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#id117" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id119">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_GRID_LINE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#id119" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2794,8 +2834,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PROF_R_GRID_LINE_INTERVAL</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PROF_R_GRID_LINE_INTERVAL" title="Link to this definition">¶</a></dt>
 <dd><p>0-no, 1-yes</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id118">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_R_GRID_LINE_INTERVAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#id118" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id120">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_R_GRID_LINE_INTERVAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#id120" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2805,8 +2845,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PROF_I_LOG</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PROF_I_LOG" title="Link to this definition">¶</a></dt>
 <dd><p>0-Linear, 1-Log, 2-LogLinear</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id119">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_LOG</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="headerlink" href="#id119" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id121">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_LOG</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="headerlink" href="#id121" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2816,8 +2856,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PROF_R_LOG_MINIMUM</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PROF_R_LOG_MINIMUM" title="Link to this definition">¶</a></dt>
 <dd><p>Minimum Value</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id120">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_R_LOG_MINIMUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">11</span></span><a class="headerlink" href="#id120" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id122">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_R_LOG_MINIMUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">11</span></span><a class="headerlink" href="#id122" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2827,8 +2867,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PROF_I_SAMESCALE</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PROF_I_SAMESCALE" title="Link to this definition">¶</a></dt>
 <dd><p>0-no, 1-yes</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id121">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_SAMESCALE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12</span></span><a class="headerlink" href="#id121" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id123">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_SAMESCALE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12</span></span><a class="headerlink" href="#id123" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2840,8 +2880,8 @@ load this information into another database.</p>
 -1 - previous line
 -2 - next line</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id122">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_SOURCELINE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">13</span></span><a class="headerlink" href="#id122" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id124">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_SOURCELINE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">13</span></span><a class="headerlink" href="#id124" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2853,8 +2893,8 @@ load this information into another database.</p>
 1 - fix the range
 2 - fix the scale, center the range</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id123">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_SCALEOPTION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">14</span></span><a class="headerlink" href="#id123" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id125">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_SCALEOPTION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">14</span></span><a class="headerlink" href="#id125" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2864,8 +2904,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PROF_I_SAMERANGE</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PROF_I_SAMERANGE" title="Link to this definition">¶</a></dt>
 <dd><p>0-no, 1-yes</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id124">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_SAMERANGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">15</span></span><a class="headerlink" href="#id124" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id126">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROF_I_SAMERANGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">15</span></span><a class="headerlink" href="#id126" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2879,8 +2919,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PROFILE_SCALE_LINEAR</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PROFILE_SCALE_LINEAR" title="Link to this definition">¶</a></dt>
 <dd><p>Linear</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id125">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROFILE_SCALE_LINEAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id125" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id127">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROFILE_SCALE_LINEAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id127" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2890,8 +2930,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PROFILE_SCALE_LOG</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PROFILE_SCALE_LOG" title="Link to this definition">¶</a></dt>
 <dd><p>Log</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id126">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROFILE_SCALE_LOG</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id126" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id128">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROFILE_SCALE_LOG</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id128" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2901,8 +2941,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_PROFILE_SCALE_LOGLINEAR</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_PROFILE_SCALE_LOGLINEAR" title="Link to this definition">¶</a></dt>
 <dd><p>Loglinear</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id127">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROFILE_SCALE_LOGLINEAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id127" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id129">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_PROFILE_SCALE_LOGLINEAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id129" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2916,8 +2956,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_REMOVE_SAVE</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_REMOVE_SAVE" title="Link to this definition">¶</a></dt>
 <dd><p>Save</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id128">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_REMOVE_SAVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id128" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id130">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_REMOVE_SAVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id130" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2927,8 +2967,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_REMOVE_PROMPT</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_REMOVE_PROMPT" title="Link to this definition">¶</a></dt>
 <dd><p>Prompt</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id129">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_REMOVE_PROMPT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id129" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id131">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_REMOVE_PROMPT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id131" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2938,8 +2978,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_REMOVE_DISCARD</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_REMOVE_DISCARD" title="Link to this definition">¶</a></dt>
 <dd><p>Discard</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id130">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_REMOVE_DISCARD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id130" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id132">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_REMOVE_DISCARD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id132" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2953,8 +2993,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_UNLOAD_NO_PROMPT</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_UNLOAD_NO_PROMPT" title="Link to this definition">¶</a></dt>
 <dd><p>No prompt</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id131">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_UNLOAD_NO_PROMPT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id131" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id133">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_UNLOAD_NO_PROMPT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id133" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2964,8 +3004,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_UNLOAD_SINGLE_PROMPT</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_UNLOAD_SINGLE_PROMPT" title="Link to this definition">¶</a></dt>
 <dd><p>Single prompt</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id132">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_UNLOAD_SINGLE_PROMPT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id132" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id134">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_UNLOAD_SINGLE_PROMPT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id134" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2975,8 +3015,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_UNLOAD_MULTI_PROMPT</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_UNLOAD_MULTI_PROMPT" title="Link to this definition">¶</a></dt>
 <dd><p>Obsolete</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id133">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_UNLOAD_MULTI_PROMPT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id133" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id135">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_UNLOAD_MULTI_PROMPT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id135" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2990,8 +3030,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_WINDOW_POSITION_DOCKED</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_WINDOW_POSITION_DOCKED" title="Link to this definition">¶</a></dt>
 <dd><p>Docked</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id134">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_WINDOW_POSITION_DOCKED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id134" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id136">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_WINDOW_POSITION_DOCKED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id136" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3001,8 +3041,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_WINDOW_POSITION_FLOATING</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_WINDOW_POSITION_FLOATING" title="Link to this definition">¶</a></dt>
 <dd><p>Floating</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id135">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_WINDOW_POSITION_FLOATING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id135" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id137">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_WINDOW_POSITION_FLOATING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id137" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3016,8 +3056,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_WINDOW_RESTORE</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_WINDOW_RESTORE" title="Link to this definition">¶</a></dt>
 <dd><p>Edb window restore</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id136">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_WINDOW_RESTORE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id136" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id138">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_WINDOW_RESTORE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id138" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3027,8 +3067,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_WINDOW_MINIMIZE</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_WINDOW_MINIMIZE" title="Link to this definition">¶</a></dt>
 <dd><p>Edb window minimize</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id137">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_WINDOW_MINIMIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id137" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id139">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_WINDOW_MINIMIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id139" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3038,8 +3078,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_WINDOW_MAXIMIZE</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_WINDOW_MAXIMIZE" title="Link to this definition">¶</a></dt>
 <dd><p>Edb window maximize</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id138">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_WINDOW_MAXIMIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id138" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id140">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_WINDOW_MAXIMIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id140" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3053,8 +3093,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_YAXIS_NORMAL</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_YAXIS_NORMAL" title="Link to this definition">¶</a></dt>
 <dd><p>Edb yaxis normal</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id139">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_YAXIS_NORMAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id139" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id141">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_YAXIS_NORMAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id141" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3064,8 +3104,8 @@ load this information into another database.</p>
 <span class="sig-name descname"><span class="pre">EDB_YAXIS_INVERTED</span></span><a class="headerlink" href="#geosoft.gxapi.EDB_YAXIS_INVERTED" title="Link to this definition">¶</a></dt>
 <dd><p>Edb yaxis inverted</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id140">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_YAXIS_INVERTED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id140" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id142">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">EDB_YAXIS_INVERTED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id142" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3086,7 +3126,7 @@ load this information into another database.</p>
         <li class="right" style="margin-right: 10px">
           <a href="genindex.html" title="General Index"
              >index</a></li>
-        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">GXEDB class</a></li> 
       </ul>
     </div>

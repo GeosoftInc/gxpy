@@ -5,10 +5,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>geosoft.gxapi.GXEDB &#8212; Geosoft GX Python API 2026.1.0 documentation</title>
+    <title>geosoft.gxapi.GXEDB &#8212; Geosoft GX Python API 2026.2.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/maki.css?v=ea9b3600" />
-    <script src="../../../_static/documentation_options.js?v=b916904f"></script>
+    <script src="../../../_static/documentation_options.js?v=2b694ea4"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -27,7 +27,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="../../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
-        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../index.html" >Module code</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../gxapi.html" accesskey="U">geosoft.gxapi</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">geosoft.gxapi.GXEDB</a></li> 
@@ -925,6 +925,33 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         
         <span class="n">ret_val</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_multi_chans</span><span class="p">(</span><span class="n">vv</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ret_val</span></div>
+
+
+
+
+
+<div class="viewcode-block" id="GXEDB.scroll_to_chan">
+<a class="viewcode-back" href="../../../GXEDB.html#geosoft.gxapi.GXEDB.scroll_to_chan">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">scroll_to_chan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">chan</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        </span>
+<span class="sd">        Scroll the database view to the input channel.</span>
+<span class="sd">        </span>
+<span class="sd">        :param chan:  Channel symbol to show.</span>
+<span class="sd">        :type  chan:  int</span>
+
+<span class="sd">        :returns:     x - Display index of input channel on database view</span>
+<span class="sd">        :rtype:       int</span>
+
+<span class="sd">        .. versionadded:: 2026.2.0</span>
+
+<span class="sd">        **License:** `Geosoft Open License &lt;https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic&gt;`_</span>
+
+<span class="sd">        **Limitations:** May not be available while executing a command line program.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        
+        <span class="n">ret_val</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scroll_to_chan</span><span class="p">(</span><span class="n">chan</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">ret_val</span></div>
 
 
@@ -3159,6 +3186,30 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         
         <span class="bp">self</span><span class="o">.</span><span class="n">_load_channel_after</span><span class="p">(</span><span class="n">chan_to_move</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">chan_to_move_after</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span></div>
+
+        
+
+
+
+<div class="viewcode-block" id="GXEDB.set_channel_finder_active">
+<a class="viewcode-back" href="../../../GXEDB.html#geosoft.gxapi.GXEDB.set_channel_finder_active">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_channel_finder_active</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">isActive</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        </span>
+<span class="sd">        Set the channel finder active or inactive</span>
+<span class="sd">        </span>
+<span class="sd">        :param isActive:  true to activate, false to deactivate</span>
+<span class="sd">        :type  isActive:  bool</span>
+
+<span class="sd">        .. versionadded:: 2026.2.0</span>
+
+<span class="sd">        **License:** `Geosoft Open License &lt;https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic&gt;`_</span>
+
+<span class="sd">        **Limitations:** May not be available while executing a command line program.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        
+        <span class="n">gxapi_cy</span><span class="o">.</span><span class="n">WrapEDB</span><span class="o">.</span><span class="n">_set_channel_finder_active</span><span class="p">(</span><span class="n">GXContext</span><span class="o">.</span><span class="n">_get_tls_geo</span><span class="p">(),</span> <span class="n">isActive</span><span class="p">)</span></div>
 </div>
 
         
@@ -3191,7 +3242,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="../../../genindex.html" title="General Index"
              >index</a></li>
-        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../index.html" >Module code</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../gxapi.html" >geosoft.gxapi</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">geosoft.gxapi.GXEDB</a></li> 

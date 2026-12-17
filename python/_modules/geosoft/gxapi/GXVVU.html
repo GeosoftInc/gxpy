@@ -5,10 +5,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>geosoft.gxapi.GXVVU &#8212; Geosoft GX Python API 2026.1.0 documentation</title>
+    <title>geosoft.gxapi.GXVVU &#8212; Geosoft GX Python API 2026.2.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/maki.css?v=ea9b3600" />
-    <script src="../../../_static/documentation_options.js?v=b916904f"></script>
+    <script src="../../../_static/documentation_options.js?v=2b694ea4"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -27,7 +27,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="../../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
-        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../index.html" >Module code</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../gxapi.html" accesskey="U">geosoft.gxapi</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">geosoft.gxapi.GXVVU</a></li> 
@@ -360,6 +360,52 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         
         <span class="n">gxapi_cy</span><span class="o">.</span><span class="n">WrapVVU</span><span class="o">.</span><span class="n">_bp_filt</span><span class="p">(</span><span class="n">GXContext</span><span class="o">.</span><span class="n">_get_tls_geo</span><span class="p">(),</span> <span class="n">vv_i</span><span class="p">,</span> <span class="n">vv_o</span><span class="p">,</span> <span class="n">pr_sw</span><span class="p">,</span> <span class="n">pr_lw</span><span class="p">,</span> <span class="n">flen</span><span class="p">)</span></div>
+
+        
+
+
+
+<div class="viewcode-block" id="GXVVU.gaussian_energy_broaden">
+<a class="viewcode-back" href="../../../GXVVU.html#geosoft.gxapi.GXVVU.gaussian_energy_broaden">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">gaussian_energy_broaden</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">vv_i</span><span class="p">,</span> <span class="n">vv_o</span><span class="p">,</span> <span class="n">fwhm_a</span><span class="p">,</span> <span class="n">fwhm_b</span><span class="p">,</span> <span class="n">fwhm_c</span><span class="p">,</span> <span class="n">energy_a0</span><span class="p">,</span> <span class="n">energy_a1</span><span class="p">,</span> <span class="n">energy_a2</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        </span>
+<span class="sd">        Apply energy-dependent Gaussian broadening (GEB) to a `GXVV &lt;geosoft.gxapi.GXVV&gt;`, as used to apply a detector&#39;s resolution on top of a reference/simulated gamma-ray spectrum.</span>
+<span class="sd">        </span>
+<span class="sd">        :param vv_i:       Input (unbroadened) `GXVV &lt;geosoft.gxapi.GXVV&gt;`</span>
+<span class="sd">        :param vv_o:       Output (broadened) `GXVV &lt;geosoft.gxapi.GXVV&gt;`</span>
+<span class="sd">        :param fwhm_a:     FWHM constant coefficient (MeV)</span>
+<span class="sd">        :param fwhm_b:     FWHM linear (sqrt) coefficient (MeV^1/2)</span>
+<span class="sd">        :param fwhm_c:     FWHM quadratic coefficient (unitless)</span>
+<span class="sd">        :param energy_a0:  Energy calibration constant term (MeV)</span>
+<span class="sd">        :param energy_a1:  Energy calibration linear term (MeV/channel)</span>
+<span class="sd">        :param energy_a2:  Energy calibration quadratic term (MeV/channel^2)</span>
+<span class="sd">        :type  vv_i:       GXVV</span>
+<span class="sd">        :type  vv_o:       GXVV</span>
+<span class="sd">        :type  fwhm_a:     float</span>
+<span class="sd">        :type  fwhm_b:     float</span>
+<span class="sd">        :type  fwhm_c:     float</span>
+<span class="sd">        :type  energy_a0:  float</span>
+<span class="sd">        :type  energy_a1:  float</span>
+<span class="sd">        :type  energy_a2:  float</span>
+
+<span class="sd">        .. versionadded:: 2026.2.0</span>
+
+<span class="sd">        **License:** `Geosoft End-User License &lt;https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic&gt;`_</span>
+
+<span class="sd">        **Note:** FWHM(E) = fwhm_a + fwhm_b*sqrt(E + fwhm_c*E^2), E in MeV - see Fauzi et al.,</span>
+<span class="sd">        J. Phys.: Conf. Ser. 2431 012070 (2022), doi:10.1088/1742-6596/2431/1/012070.</span>
+
+<span class="sd">        Per-channel energy is E(channel) = energy_a0 + energy_a1*channel + energy_a2*channel^2,</span>
+<span class="sd">        i.e. energy_a2 multiplies channel^2 and is not itself squared.</span>
+
+<span class="sd">        All six coefficients must be on an MeV scale, as required by the FWHM formula. An MCF</span>
+<span class="sd">        file&#39;s energyCal A0/A1/A2 are in keV (e.g. A1 = 11.71875 keV/channel for a</span>
+<span class="sd">        256-channel/3000 keV detector), so divide all three by 1000 before calling.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        
+        <span class="n">gxapi_cy</span><span class="o">.</span><span class="n">WrapVVU</span><span class="o">.</span><span class="n">_gaussian_energy_broaden</span><span class="p">(</span><span class="n">GXContext</span><span class="o">.</span><span class="n">_get_tls_geo</span><span class="p">(),</span> <span class="n">vv_i</span><span class="p">,</span> <span class="n">vv_o</span><span class="p">,</span> <span class="n">fwhm_a</span><span class="p">,</span> <span class="n">fwhm_b</span><span class="p">,</span> <span class="n">fwhm_c</span><span class="p">,</span> <span class="n">energy_a0</span><span class="p">,</span> <span class="n">energy_a1</span><span class="p">,</span> <span class="n">energy_a2</span><span class="p">)</span></div>
 
         
 
@@ -3035,7 +3081,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="../../../genindex.html" title="General Index"
              >index</a></li>
-        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../index.html" >Module code</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../gxapi.html" >geosoft.gxapi</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">geosoft.gxapi.GXVVU</a></li> 

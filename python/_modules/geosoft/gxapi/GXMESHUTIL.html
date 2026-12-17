@@ -5,10 +5,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>geosoft.gxapi.GXMESHUTIL &#8212; Geosoft GX Python API 2026.1.0 documentation</title>
+    <title>geosoft.gxapi.GXMESHUTIL &#8212; Geosoft GX Python API 2026.2.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/maki.css?v=ea9b3600" />
-    <script src="../../../_static/documentation_options.js?v=b916904f"></script>
+    <script src="../../../_static/documentation_options.js?v=2b694ea4"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -27,7 +27,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="../../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
-        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../index.html" >Module code</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../gxapi.html" accesskey="U">geosoft.gxapi</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">geosoft.gxapi.GXMESHUTIL</a></li> 
@@ -622,6 +622,42 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         
         <span class="n">gxapi_cy</span><span class="o">.</span><span class="n">WrapMESHUTIL</span><span class="o">.</span><span class="n">_apply_transformation</span><span class="p">(</span><span class="n">GXContext</span><span class="o">.</span><span class="n">_get_tls_geo</span><span class="p">(),</span> <span class="n">inputSurfaceFile</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">inputSurfaceName</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">outputSurfaceFile</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">outputSurfaceName</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">transformationMethod</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span></div>
+
+        
+
+
+
+<div class="viewcode-block" id="GXMESHUTIL.apply_transformation_with_fixed_origin">
+<a class="viewcode-back" href="../../../GXMESHUTIL.html#geosoft.gxapi.GXMESHUTIL.apply_transformation_with_fixed_origin">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply_transformation_with_fixed_origin</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">inputSurfaceFile</span><span class="p">,</span> <span class="n">inputSurfaceName</span><span class="p">,</span> <span class="n">outputSurfaceFile</span><span class="p">,</span> <span class="n">outputSurfaceName</span><span class="p">,</span> <span class="n">transformationMethod</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        </span>
+<span class="sd">        Applies a transformation to a surface, see :ref:`SURFACE_TRANSFORMATION_METHOD`for available operations. The existing mesh will be preserved, and a new mesh will be created with the target name in the target file. Reprojection willbe handled automatically in the case that the coordinate systems differ.The transformation will preserve the origin of the initial surface.</span>
+<span class="sd">        </span>
+<span class="sd">        :param inputSurfaceFile:      Input surface file name</span>
+<span class="sd">        :param inputSurfaceName:      Input surface layer (mesh) name</span>
+<span class="sd">        :param outputSurfaceFile:     Output surface file name</span>
+<span class="sd">        :param outputSurfaceName:     Output surface layer (mesh) name</span>
+<span class="sd">        :param transformationMethod:  :ref:`SURFACE_TRANSFORMATION_METHOD`</span>
+<span class="sd">        :param x:                     X transformation component</span>
+<span class="sd">        :param y:                     Y transformation component</span>
+<span class="sd">        :param z:                     Z transformation component</span>
+<span class="sd">        :type  inputSurfaceFile:      str</span>
+<span class="sd">        :type  inputSurfaceName:      str</span>
+<span class="sd">        :type  outputSurfaceFile:     str</span>
+<span class="sd">        :type  outputSurfaceName:     str</span>
+<span class="sd">        :type  transformationMethod:  int</span>
+<span class="sd">        :type  x:                     float</span>
+<span class="sd">        :type  y:                     float</span>
+<span class="sd">        :type  z:                     float</span>
+
+<span class="sd">        .. versionadded:: 2026.2.0</span>
+
+<span class="sd">        **License:** `Geosoft Open License &lt;https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic&gt;`_</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        
+        <span class="n">gxapi_cy</span><span class="o">.</span><span class="n">WrapMESHUTIL</span><span class="o">.</span><span class="n">_apply_transformation_with_fixed_origin</span><span class="p">(</span><span class="n">GXContext</span><span class="o">.</span><span class="n">_get_tls_geo</span><span class="p">(),</span> <span class="n">inputSurfaceFile</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">inputSurfaceName</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">outputSurfaceFile</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">outputSurfaceName</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">transformationMethod</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span></div>
 </div>
 
         
@@ -654,7 +690,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="../../../genindex.html" title="General Index"
              >index</a></li>
-        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../index.html" >Module code</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../gxapi.html" >geosoft.gxapi</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">geosoft.gxapi.GXMESHUTIL</a></li> 

@@ -956,6 +956,18 @@ Version 2026.2.0
 New Functions
 ^^^^^^^^^^^^^
 
+:func:`geosoft.gxapi.GXDB.dup_symb_no_description` New Symbol by duplicating an existing symbol - skipping the 'Description' parameter, LOCKED
+
+:func:`geosoft.gxapi.GXDB.get_chan_description` This method gets a channel's description
+
+:func:`geosoft.gxapi.GXDB.get_chan_label_actual` This method gets a channel's label
+
+:func:`geosoft.gxapi.GXDB.set_chan_description` Set a channel description
+
+:func:`geosoft.gxapi.GXEDB.scroll_to_chan` Scroll the database view to the input channel.
+
+:func:`geosoft.gxapi.GXEDB.set_channel_finder_active` Set the channel finder active or inactive
+
 :func:`geosoft.gxapi.GXEVOOBJMETA.get_blob_hash_count` Return the number of blob hashes stored.
 
 :func:`geosoft.gxapi.GXEVOOBJMETA.get_blob_hash` Return a blob hash by index.
@@ -967,6 +979,38 @@ New Functions
 :func:`geosoft.gxapi.GXEVOOBJMETA.set_manifest_hash` Set the manifest hash on an existing `GXEVOOBJMETA <geosoft.gxapi.GXEVOOBJMETA>` object.
 
 :func:`geosoft.gxapi.GXEVOOBJMETA.set_source_checksum` Set the source file checksum on an existing `GXEVOOBJMETA <geosoft.gxapi.GXEVOOBJMETA>` object.
+
+:func:`geosoft.gxapi.GXMESHUTIL.apply_transformation_with_fixed_origin` Applies a transformation to a surface, see :ref:`SURFACE_TRANSFORMATION_METHOD`for available operations. The existing mesh will be preserved, and a new mesh will be created with the target name in the target file. Reprojection willbe handled automatically in the case that the coordinate systems differ.The transformation will preserve the origin of the initial surface.
+
+:func:`geosoft.gxapi.GXRPS.create_mcf` Generate a new MCF (Medusa Calibration File) from user-provided detector sensitivities
+
+:func:`geosoft.gxapi.GXRPS.full_spectral_analysis` Apply Medusa's Full Spectral Analysis algorithm to extract the radionuclide channels from the spectral data
+
+:func:`geosoft.gxapi.GXRPS.get_cal_lib_overview` List the detector types available in an MCL (calibration library) file
+
+:func:`geosoft.gxapi.GXRPS.get_mcf_info` Get the detector information and calibration coefficients of an MCF file
+
+:func:`geosoft.gxapi.GXRPS.get_mcf_nuclide_codes` Get the nuclide codes defined in an MCF file
+
+:func:`geosoft.gxapi.GXRPS.get_mcf_preview_spectra` Get the K-40, U-238 and Th-232 reference spectra of an MCF file, broadened with a given calibration
+
+:func:`geosoft.gxapi.GXRPS.radon_concentration_from_spectral_data` Apply Medusa's Jurzak method to determine the radon concentration from the spectral data
+
+:func:`geosoft.gxapi.GXRPS.radon_concentration_from_windowed_data` Calculate radon concentration from windowed data
+
+:func:`geosoft.gxapi.GXRPS.remove_spectral_background` Remove the aircraft and cosmic background from spectral data
+
+:func:`geosoft.gxapi.GXRPS.set_mcf_calibration` Write a copy of an MCF file with new calibration coefficients
+
+:func:`geosoft.gxapi.GXRPS.spectral_ratio_radon` Compute the radon spectrum of each record with Medusa's Jurzak (peak ratio) method, for radon removal
+
+:func:`geosoft.gxapi.GXRPS.upgrade_mcf` Convert a version 1 MCF file to the new OM (JSON) format
+
+:func:`geosoft.gxapi.GXRPS.validate_mcf_file` Validate that a file is a valid MCF (Medusa Calibration File) in the new OM (version 2.0) format
+
+:func:`geosoft.gxapi.GXSURFACE.get_guid` Computes a CRC value for the surface and returns it as a GUID string format "{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}".
+
+:func:`geosoft.gxapi.GXVVU.gaussian_energy_broaden` Apply energy-dependent Gaussian broadening (GEB) to a `GXVV <geosoft.gxapi.GXVV>`, as used to apply a detector's resolution on top of a reference/simulated gamma-ray spectrum.
 
 
   
@@ -1003,13 +1047,9 @@ New Functions
 
 :func:`geosoft.gxapi.GXRPS.dead_time_correction_acq_value` Apply the Dead-time correction to a channel for a line in a database, using a constant acquisition time value
 
-:func:`geosoft.gxapi.GXRPS.full_spectral_analysis` Apply Medusa's Full Spectral Analysis algorithm to extract the radionuclide channels from the spectral data
-
 :func:`geosoft.gxapi.GXRPS.live_time_correction_acq_channel` Apply the Live-time correction to a channel for a line in a database, using an acquisition time channel
 
 :func:`geosoft.gxapi.GXRPS.live_time_correction_acq_value` Apply the Live-time correction to a channel for a line in a database, using a constant acquisition time value
-
-:func:`geosoft.gxapi.GXRPS.stabilize_spectra` Calculate the A1 stabilization factor and output the stabilized spectra used for Full Spectrum Analysis
 
 
   

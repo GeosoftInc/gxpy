@@ -5,10 +5,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>geosoft.gxapi.GXSURFACE &#8212; Geosoft GX Python API 2026.1.0 documentation</title>
+    <title>geosoft.gxapi.GXSURFACE &#8212; Geosoft GX Python API 2026.2.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/maki.css?v=ea9b3600" />
-    <script src="../../../_static/documentation_options.js?v=b916904f"></script>
+    <script src="../../../_static/documentation_options.js?v=2b694ea4"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -27,7 +27,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="../../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
-        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../index.html" >Module code</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../gxapi.html" accesskey="U">geosoft.gxapi</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">geosoft.gxapi.GXSURFACE</a></li> 
@@ -545,6 +545,32 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         
         <span class="n">gxapi_cy</span><span class="o">.</span><span class="n">WrapSURFACE</span><span class="o">.</span><span class="n">_dump_geometry_to_text_file</span><span class="p">(</span><span class="n">GXContext</span><span class="o">.</span><span class="n">_get_tls_geo</span><span class="p">(),</span> <span class="n">surface_filename</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">text_filename</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span></div>
+
+        
+
+
+
+<div class="viewcode-block" id="GXSURFACE.get_guid">
+<a class="viewcode-back" href="../../../GXSURFACE.html#geosoft.gxapi.GXSURFACE.get_guid">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_guid</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">surface_filename</span><span class="p">,</span> <span class="n">guid_string</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        </span>
+<span class="sd">        Computes a CRC value for the surface and returns it as a GUID string format &quot;{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}&quot;.</span>
+<span class="sd">        </span>
+<span class="sd">        :param surface_filename:  Geosurface file</span>
+<span class="sd">        :param guid_string:       GUID string returned: format &quot;{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}&quot;</span>
+<span class="sd">        :type  surface_filename:  str</span>
+<span class="sd">        :type  guid_string:       str_ref</span>
+
+<span class="sd">        .. versionadded:: 2026.2.0</span>
+
+<span class="sd">        **License:** `Geosoft Open License &lt;https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic&gt;`_</span>
+
+<span class="sd">        **Note:** In case of any type of error, the empty GUID string &quot;{00000000-0000-0000-0000-000000000000}&quot; is returned.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        
+        <span class="n">guid_string</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">gxapi_cy</span><span class="o">.</span><span class="n">WrapSURFACE</span><span class="o">.</span><span class="n">_get_guid</span><span class="p">(</span><span class="n">GXContext</span><span class="o">.</span><span class="n">_get_tls_geo</span><span class="p">(),</span> <span class="n">surface_filename</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">guid_string</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span></div>
 </div>
 
         
@@ -577,7 +603,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="../../../genindex.html" title="General Index"
              >index</a></li>
-        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../index.html" >Module code</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../gxapi.html" >geosoft.gxapi</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">geosoft.gxapi.GXSURFACE</a></li> 

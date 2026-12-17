@@ -6,10 +6,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>GXSURFACE class &#8212; Geosoft GX Python API 2026.1.0 documentation</title>
+    <title>GXSURFACE class &#8212; Geosoft GX Python API 2026.2.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/maki.css?v=ea9b3600" />
-    <script src="_static/documentation_options.js?v=b916904f"></script>
+    <script src="_static/documentation_options.js?v=2b694ea4"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -28,7 +28,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="genindex.html" title="General Index"
              accesskey="I">index</a></li>
-        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">GXSURFACE class</a></li> 
       </ul>
     </div>
@@ -49,6 +49,7 @@
 <li><a class="reference internal" href="#geosoft.gxapi.GXSURFACE.dump_geometry_to_text_file"><code class="docutils literal notranslate"><span class="pre">GXSURFACE.dump_geometry_to_text_file()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXSURFACE.get_closed_surface_names"><code class="docutils literal notranslate"><span class="pre">GXSURFACE.get_closed_surface_names()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXSURFACE.get_extents"><code class="docutils literal notranslate"><span class="pre">GXSURFACE.get_extents()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXSURFACE.get_guid"><code class="docutils literal notranslate"><span class="pre">GXSURFACE.get_guid()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXSURFACE.get_ipj"><code class="docutils literal notranslate"><span class="pre">GXSURFACE.get_ipj()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXSURFACE.get_ordered_surface_names"><code class="docutils literal notranslate"><span class="pre">GXSURFACE.get_ordered_surface_names()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXSURFACE.get_surface_item"><code class="docutils literal notranslate"><span class="pre">GXSURFACE.get_surface_item()</span></code></a></li>
@@ -67,7 +68,7 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.SURFACE_OPEN_READWRITE"><code class="docutils literal notranslate"><span class="pre">SURFACE_OPEN_READWRITE</span></code></a><ul>
-<li><a class="reference internal" href="#id16"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_OPEN_READWRITE</span></code></a></li>
+<li><a class="reference internal" href="#id17"><code class="docutils literal notranslate"><span class="pre">gxapi.SURFACE_OPEN_READWRITE</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -293,6 +294,25 @@ contains one or more triangular polyhedral meshes.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXSURFACE.get_guid">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_guid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">surface_filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">guid_string</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXSURFACE.html#GXSURFACE.get_guid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXSURFACE.get_guid" title="Link to this definition">¶</a></dt>
+<dd><p>Computes a CRC value for the surface and returns it as a GUID string format “{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>surface_filename</strong> (<em>str</em>) – Geosurface file</p></li>
+<li><p><strong>guid_string</strong> (<a class="reference internal" href="geosoft.gxapi.html#geosoft.gxapi.str_ref" title="geosoft.gxapi.str_ref"><em>str_ref</em></a>) – GUID string returned: format “{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}”</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic">Geosoft Open License</a></p>
+<p><strong>Note:</strong> In case of any type of error, the empty GUID string “{00000000-0000-0000-0000-000000000000}” is returned.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="geosoft.gxapi.GXSURFACE.get_ipj">
 <span class="sig-name descname"><span class="pre">get_ipj</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ipj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXSURFACE.html#GXSURFACE.get_ipj"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXSURFACE.get_ipj" title="Link to this definition">¶</a></dt>
 <dd><p>Get the coordinate system of the <a class="reference internal" href="#geosoft.gxapi.GXSURFACE" title="geosoft.gxapi.GXSURFACE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXSURFACE</span></code></a>.</p>
@@ -482,8 +502,8 @@ contains one or more triangular polyhedral meshes.</p>
 <span class="sig-name descname"><span class="pre">SURFACE_OPEN_READWRITE</span></span><a class="headerlink" href="#geosoft.gxapi.SURFACE_OPEN_READWRITE" title="Link to this definition">¶</a></dt>
 <dd><p>Readwrite</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id16">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_OPEN_READWRITE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id16" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id17">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">SURFACE_OPEN_READWRITE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id17" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -504,7 +524,7 @@ contains one or more triangular polyhedral meshes.</p>
         <li class="right" style="margin-right: 10px">
           <a href="genindex.html" title="General Index"
              >index</a></li>
-        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">GXSURFACE class</a></li> 
       </ul>
     </div>

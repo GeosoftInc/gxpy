@@ -5,10 +5,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>geosoft.gxapi.GXDB &#8212; Geosoft GX Python API 2026.1.0 documentation</title>
+    <title>geosoft.gxapi.GXDB &#8212; Geosoft GX Python API 2026.2.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/maki.css?v=ea9b3600" />
-    <script src="../../../_static/documentation_options.js?v=b916904f"></script>
+    <script src="../../../_static/documentation_options.js?v=2b694ea4"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -27,7 +27,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="../../../genindex.html" title="General Index"
              accesskey="I">index</a></li>
-        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../index.html" >Module code</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../gxapi.html" accesskey="U">geosoft.gxapi</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">geosoft.gxapi.GXDB</a></li> 
@@ -628,6 +628,35 @@
 
 
 
+<div class="viewcode-block" id="GXDB.get_chan_description">
+<a class="viewcode-back" href="../../../GXDB.html#geosoft.gxapi.GXDB.get_chan_description">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_chan_description</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">chan</span><span class="p">,</span> <span class="n">des</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        </span>
+<span class="sd">        This method gets a channel&#39;s description</span>
+<span class="sd">        </span>
+<span class="sd">        :param chan:  Channel handle</span>
+<span class="sd">        :param des:   Returned description into</span>
+<span class="sd">        :type  chan:  int</span>
+<span class="sd">        :type  des:   str_ref</span>
+
+<span class="sd">        .. versionadded:: 2026.2.0</span>
+
+<span class="sd">        **License:** `Geosoft Open License &lt;https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic&gt;`_</span>
+
+<span class="sd">        **Note:** The channel description is stored in the &quot;DESCRIPTION&quot; parameter</span>
+<span class="sd">        of the channel reg. If no DESCRIPTION is defined, then an</span>
+<span class="sd">        empty string is returned.</span>
+<span class="sd">        The channel must be locked `DB_LOCK_READONLY &lt;geosoft.gxapi.DB_LOCK_READONLY&gt;` or `DB_LOCK_READWRITE &lt;geosoft.gxapi.DB_LOCK_READWRITE&gt;`</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        
+        <span class="n">des</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_chan_description</span><span class="p">(</span><span class="n">chan</span><span class="p">,</span> <span class="n">des</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span></div>
+
+        
+
+
+
+
 <div class="viewcode-block" id="GXDB.get_chan_decimal">
 <a class="viewcode-back" href="../../../GXDB.html#geosoft.gxapi.GXDB.get_chan_decimal">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_chan_decimal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">chan</span><span class="p">):</span>
@@ -741,6 +770,35 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         
         <span class="n">label</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_chan_label</span><span class="p">(</span><span class="n">chan</span><span class="p">,</span> <span class="n">label</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span></div>
+
+        
+
+
+
+
+<div class="viewcode-block" id="GXDB.get_chan_label_actual">
+<a class="viewcode-back" href="../../../GXDB.html#geosoft.gxapi.GXDB.get_chan_label_actual">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_chan_label_actual</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">chan</span><span class="p">,</span> <span class="n">label</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        </span>
+<span class="sd">        This method gets a channel&#39;s label</span>
+<span class="sd">        </span>
+<span class="sd">        :param chan:   Channel handle</span>
+<span class="sd">        :param label:  Returned label into</span>
+<span class="sd">        :type  chan:   int</span>
+<span class="sd">        :type  label:  str_ref</span>
+
+<span class="sd">        .. versionadded:: 2026.2.0</span>
+
+<span class="sd">        **License:** `Geosoft Open License &lt;https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic&gt;`_</span>
+
+<span class="sd">        **Note:** The channel label is stored in the &quot;LABEL&quot; parameter</span>
+<span class="sd">        of the channel reg.  If the setting is empty, the</span>
+<span class="sd">        empty string is returned.</span>
+<span class="sd">        The channel must be locked `DB_LOCK_READONLY &lt;geosoft.gxapi.DB_LOCK_READONLY&gt;` or `DB_LOCK_READWRITE &lt;geosoft.gxapi.DB_LOCK_READWRITE&gt;`</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        
+        <span class="n">label</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_chan_label_actual</span><span class="p">(</span><span class="n">chan</span><span class="p">,</span> <span class="n">label</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span></div>
 
         
 
@@ -1346,6 +1404,34 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_chan_class</span><span class="p">(</span><span class="n">chan</span><span class="p">,</span> <span class="n">cl</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span></div>
+
+        
+
+
+
+
+<div class="viewcode-block" id="GXDB.set_chan_description">
+<a class="viewcode-back" href="../../../GXDB.html#geosoft.gxapi.GXDB.set_chan_description">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_chan_description</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">chan</span><span class="p">,</span> <span class="n">des</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        </span>
+<span class="sd">        Set a channel description</span>
+<span class="sd">        </span>
+<span class="sd">        :param chan:  Channel handle</span>
+<span class="sd">        :param des:   Description</span>
+<span class="sd">        :type  chan:  int</span>
+<span class="sd">        :type  des:   str</span>
+
+<span class="sd">        .. versionadded:: 2026.2.0</span>
+
+<span class="sd">        **License:** `Geosoft Open License &lt;https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic&gt;`_</span>
+
+<span class="sd">        **Note:** The channel description is stored in the &quot;DESCRIPTION&quot; parameter</span>
+<span class="sd">        of the channel reg.</span>
+<span class="sd">        The channel must be locked `DB_LOCK_READWRITE &lt;geosoft.gxapi.DB_LOCK_READWRITE&gt;`</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_chan_description</span><span class="p">(</span><span class="n">chan</span><span class="p">,</span> <span class="n">des</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span></div>
 
         
 
@@ -3982,6 +4068,41 @@
 
 
 
+<div class="viewcode-block" id="GXDB.dup_symb_no_description">
+<a class="viewcode-back" href="../../../GXDB.html#geosoft.gxapi.GXDB.dup_symb_no_description">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dup_symb_no_description</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symb</span><span class="p">,</span> <span class="n">new_name</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        </span>
+<span class="sd">        New Symbol by duplicating an existing symbol - skipping the &#39;Description&#39; parameter, LOCKED</span>
+<span class="sd">        </span>
+<span class="sd">        :param symb:      Symbol Handle to duplicate</span>
+<span class="sd">        :param new_name:  Name of the New Symbol</span>
+<span class="sd">        :type  symb:      int</span>
+<span class="sd">        :type  new_name:  str</span>
+
+<span class="sd">        :returns:         New Symbol Handle</span>
+<span class="sd">        :rtype:           int</span>
+
+<span class="sd">        .. versionadded:: 2026.2.0</span>
+
+<span class="sd">        **License:** `Geosoft Open License &lt;https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-open-lic&gt;`_</span>
+
+<span class="sd">        **Note:** The symbol will be locked READWRITE.</span>
+<span class="sd">        The new name must not already exist in the database.</span>
+<span class="sd">        Will skip the &#39;Description&#39; parameter</span>
+
+<span class="sd">        .. seealso::</span>
+
+<span class="sd">            `dup_symb_no_lock &lt;geosoft.gxapi.GXDB.dup_symb_no_lock&gt;`</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        
+        <span class="n">ret_val</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dup_symb_no_description</span><span class="p">(</span><span class="n">symb</span><span class="p">,</span> <span class="n">new_name</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">ret_val</span></div>
+
+
+
+
+
 <div class="viewcode-block" id="GXDB.dup_symb_no_lock">
 <a class="viewcode-back" href="../../../GXDB.html#geosoft.gxapi.GXDB.dup_symb_no_lock">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">dup_symb_no_lock</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symb</span><span class="p">,</span> <span class="n">new_name</span><span class="p">):</span>
@@ -5776,7 +5897,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="../../../genindex.html" title="General Index"
              >index</a></li>
-        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../index.html" >Module code</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="../gxapi.html" >geosoft.gxapi</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">geosoft.gxapi.GXDB</a></li> 

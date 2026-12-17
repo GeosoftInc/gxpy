@@ -6,10 +6,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>GXVVU class &#8212; Geosoft GX Python API 2026.1.0 documentation</title>
+    <title>GXVVU class &#8212; Geosoft GX Python API 2026.2.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/maki.css?v=ea9b3600" />
-    <script src="_static/documentation_options.js?v=b916904f"></script>
+    <script src="_static/documentation_options.js?v=2b694ea4"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -28,7 +28,7 @@
         <li class="right" style="margin-right: 10px">
           <a href="genindex.html" title="General Index"
              accesskey="I">index</a></li>
-        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">GXVVU class</a></li> 
       </ul>
     </div>
@@ -71,6 +71,7 @@
 <li><a class="reference internal" href="#geosoft.gxapi.GXVVU.find_gaps_3d"><code class="docutils literal notranslate"><span class="pre">GXVVU.find_gaps_3d()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXVVU.find_string_items"><code class="docutils literal notranslate"><span class="pre">GXVVU.find_string_items()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXVVU.fractal_filter"><code class="docutils literal notranslate"><span class="pre">GXVVU.fractal_filter()</span></code></a></li>
+<li><a class="reference internal" href="#geosoft.gxapi.GXVVU.gaussian_energy_broaden"><code class="docutils literal notranslate"><span class="pre">GXVVU.gaussian_energy_broaden()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXVVU.interp"><code class="docutils literal notranslate"><span class="pre">GXVVU.interp()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXVVU.is_null"><code class="docutils literal notranslate"><span class="pre">GXVVU.is_null()</span></code></a></li>
 <li><a class="reference internal" href="#geosoft.gxapi.GXVVU.mask"><code class="docutils literal notranslate"><span class="pre">GXVVU.mask()</span></code></a></li>
@@ -128,251 +129,251 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.QC_CRITERION_2"><code class="docutils literal notranslate"><span class="pre">QC_CRITERION_2</span></code></a><ul>
-<li><a class="reference internal" href="#id77"><code class="docutils literal notranslate"><span class="pre">gxapi.QC_CRITERION_2</span></code></a></li>
+<li><a class="reference internal" href="#id78"><code class="docutils literal notranslate"><span class="pre">gxapi.QC_CRITERION_2</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.QC_CRITERION_12"><code class="docutils literal notranslate"><span class="pre">QC_CRITERION_12</span></code></a><ul>
-<li><a class="reference internal" href="#id78"><code class="docutils literal notranslate"><span class="pre">gxapi.QC_CRITERION_12</span></code></a></li>
+<li><a class="reference internal" href="#id79"><code class="docutils literal notranslate"><span class="pre">gxapi.QC_CRITERION_12</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#tem-array-constants">TEM_ARRAY constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.TEM_ARRAY_VERTICALSOUNDING"><code class="docutils literal notranslate"><span class="pre">TEM_ARRAY_VERTICALSOUNDING</span></code></a><ul>
-<li><a class="reference internal" href="#id79"><code class="docutils literal notranslate"><span class="pre">gxapi.TEM_ARRAY_VERTICALSOUNDING</span></code></a></li>
+<li><a class="reference internal" href="#id80"><code class="docutils literal notranslate"><span class="pre">gxapi.TEM_ARRAY_VERTICALSOUNDING</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.TEM_ARRAY_PROFILING"><code class="docutils literal notranslate"><span class="pre">TEM_ARRAY_PROFILING</span></code></a><ul>
-<li><a class="reference internal" href="#id80"><code class="docutils literal notranslate"><span class="pre">gxapi.TEM_ARRAY_PROFILING</span></code></a></li>
+<li><a class="reference internal" href="#id81"><code class="docutils literal notranslate"><span class="pre">gxapi.TEM_ARRAY_PROFILING</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.TEM_ARRAY_BOREHOLE"><code class="docutils literal notranslate"><span class="pre">TEM_ARRAY_BOREHOLE</span></code></a><ul>
-<li><a class="reference internal" href="#id81"><code class="docutils literal notranslate"><span class="pre">gxapi.TEM_ARRAY_BOREHOLE</span></code></a></li>
+<li><a class="reference internal" href="#id82"><code class="docutils literal notranslate"><span class="pre">gxapi.TEM_ARRAY_BOREHOLE</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vv-dup-constants">VV_DUP constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.VV_DUP_AVERAGE"><code class="docutils literal notranslate"><span class="pre">VV_DUP_AVERAGE</span></code></a><ul>
-<li><a class="reference internal" href="#id82"><code class="docutils literal notranslate"><span class="pre">gxapi.VV_DUP_AVERAGE</span></code></a></li>
+<li><a class="reference internal" href="#id83"><code class="docutils literal notranslate"><span class="pre">gxapi.VV_DUP_AVERAGE</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VV_DUP_1"><code class="docutils literal notranslate"><span class="pre">VV_DUP_1</span></code></a><ul>
-<li><a class="reference internal" href="#id83"><code class="docutils literal notranslate"><span class="pre">gxapi.VV_DUP_1</span></code></a></li>
+<li><a class="reference internal" href="#id84"><code class="docutils literal notranslate"><span class="pre">gxapi.VV_DUP_1</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VV_DUP_2"><code class="docutils literal notranslate"><span class="pre">VV_DUP_2</span></code></a><ul>
-<li><a class="reference internal" href="#id84"><code class="docutils literal notranslate"><span class="pre">gxapi.VV_DUP_2</span></code></a></li>
+<li><a class="reference internal" href="#id85"><code class="docutils literal notranslate"><span class="pre">gxapi.VV_DUP_2</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VV_DUP_DUMMY"><code class="docutils literal notranslate"><span class="pre">VV_DUP_DUMMY</span></code></a><ul>
-<li><a class="reference internal" href="#id85"><code class="docutils literal notranslate"><span class="pre">gxapi.VV_DUP_DUMMY</span></code></a></li>
+<li><a class="reference internal" href="#id86"><code class="docutils literal notranslate"><span class="pre">gxapi.VV_DUP_DUMMY</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VV_DUP_SAMPLE"><code class="docutils literal notranslate"><span class="pre">VV_DUP_SAMPLE</span></code></a><ul>
-<li><a class="reference internal" href="#id86"><code class="docutils literal notranslate"><span class="pre">gxapi.VV_DUP_SAMPLE</span></code></a></li>
+<li><a class="reference internal" href="#id87"><code class="docutils literal notranslate"><span class="pre">gxapi.VV_DUP_SAMPLE</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vv-xydup-constants">VV_XYDUP constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.VV_XYDUP_AVERAGE"><code class="docutils literal notranslate"><span class="pre">VV_XYDUP_AVERAGE</span></code></a><ul>
-<li><a class="reference internal" href="#id87"><code class="docutils literal notranslate"><span class="pre">gxapi.VV_XYDUP_AVERAGE</span></code></a></li>
+<li><a class="reference internal" href="#id88"><code class="docutils literal notranslate"><span class="pre">gxapi.VV_XYDUP_AVERAGE</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VV_XYDUP_SUM"><code class="docutils literal notranslate"><span class="pre">VV_XYDUP_SUM</span></code></a><ul>
-<li><a class="reference internal" href="#id88"><code class="docutils literal notranslate"><span class="pre">gxapi.VV_XYDUP_SUM</span></code></a></li>
+<li><a class="reference internal" href="#id89"><code class="docutils literal notranslate"><span class="pre">gxapi.VV_XYDUP_SUM</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vvu-case-constants">VVU_CASE constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_CASE_TOLERANT"><code class="docutils literal notranslate"><span class="pre">VVU_CASE_TOLERANT</span></code></a><ul>
-<li><a class="reference internal" href="#id89"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_CASE_TOLERANT</span></code></a></li>
+<li><a class="reference internal" href="#id90"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_CASE_TOLERANT</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_CASE_SENSITIVE"><code class="docutils literal notranslate"><span class="pre">VVU_CASE_SENSITIVE</span></code></a><ul>
-<li><a class="reference internal" href="#id90"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_CASE_SENSITIVE</span></code></a></li>
+<li><a class="reference internal" href="#id91"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_CASE_SENSITIVE</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vvu-clip-constants">VVU_CLIP constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_CLIP_DUMMY"><code class="docutils literal notranslate"><span class="pre">VVU_CLIP_DUMMY</span></code></a><ul>
-<li><a class="reference internal" href="#id91"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_CLIP_DUMMY</span></code></a></li>
+<li><a class="reference internal" href="#id92"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_CLIP_DUMMY</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_CLIP_LIMIT"><code class="docutils literal notranslate"><span class="pre">VVU_CLIP_LIMIT</span></code></a><ul>
-<li><a class="reference internal" href="#id92"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_CLIP_LIMIT</span></code></a></li>
+<li><a class="reference internal" href="#id93"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_CLIP_LIMIT</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vvu-dummyrepeat-constants">VVU_DUMMYREPEAT constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_DUMMYREPEAT_FIRST"><code class="docutils literal notranslate"><span class="pre">VVU_DUMMYREPEAT_FIRST</span></code></a><ul>
-<li><a class="reference internal" href="#id93"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_DUMMYREPEAT_FIRST</span></code></a></li>
+<li><a class="reference internal" href="#id94"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_DUMMYREPEAT_FIRST</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_DUMMYREPEAT_LAST"><code class="docutils literal notranslate"><span class="pre">VVU_DUMMYREPEAT_LAST</span></code></a><ul>
-<li><a class="reference internal" href="#id94"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_DUMMYREPEAT_LAST</span></code></a></li>
+<li><a class="reference internal" href="#id95"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_DUMMYREPEAT_LAST</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_DUMMYREPEAT_MIDDLE"><code class="docutils literal notranslate"><span class="pre">VVU_DUMMYREPEAT_MIDDLE</span></code></a><ul>
-<li><a class="reference internal" href="#id95"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_DUMMYREPEAT_MIDDLE</span></code></a></li>
+<li><a class="reference internal" href="#id96"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_DUMMYREPEAT_MIDDLE</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vvu-interp-constants">VVU_INTERP constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_INTERP_NEAREST"><code class="docutils literal notranslate"><span class="pre">VVU_INTERP_NEAREST</span></code></a><ul>
-<li><a class="reference internal" href="#id96"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_NEAREST</span></code></a></li>
+<li><a class="reference internal" href="#id97"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_NEAREST</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_INTERP_LINEAR"><code class="docutils literal notranslate"><span class="pre">VVU_INTERP_LINEAR</span></code></a><ul>
-<li><a class="reference internal" href="#id97"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_LINEAR</span></code></a></li>
+<li><a class="reference internal" href="#id98"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_LINEAR</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_INTERP_CUBIC"><code class="docutils literal notranslate"><span class="pre">VVU_INTERP_CUBIC</span></code></a><ul>
-<li><a class="reference internal" href="#id98"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_CUBIC</span></code></a></li>
+<li><a class="reference internal" href="#id99"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_CUBIC</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_INTERP_AKIMA"><code class="docutils literal notranslate"><span class="pre">VVU_INTERP_AKIMA</span></code></a><ul>
-<li><a class="reference internal" href="#id99"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_AKIMA</span></code></a></li>
+<li><a class="reference internal" href="#id100"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_AKIMA</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_INTERP_PREDICT"><code class="docutils literal notranslate"><span class="pre">VVU_INTERP_PREDICT</span></code></a><ul>
-<li><a class="reference internal" href="#id100"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_PREDICT</span></code></a></li>
+<li><a class="reference internal" href="#id101"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_PREDICT</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vvu-interp-edge-constants">VVU_INTERP_EDGE constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_INTERP_EDGE_NONE"><code class="docutils literal notranslate"><span class="pre">VVU_INTERP_EDGE_NONE</span></code></a><ul>
-<li><a class="reference internal" href="#id101"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_EDGE_NONE</span></code></a></li>
+<li><a class="reference internal" href="#id102"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_EDGE_NONE</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_INTERP_EDGE_SAME"><code class="docutils literal notranslate"><span class="pre">VVU_INTERP_EDGE_SAME</span></code></a><ul>
-<li><a class="reference internal" href="#id102"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_EDGE_SAME</span></code></a></li>
+<li><a class="reference internal" href="#id103"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_EDGE_SAME</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_INTERP_EDGE_NEAREST"><code class="docutils literal notranslate"><span class="pre">VVU_INTERP_EDGE_NEAREST</span></code></a><ul>
-<li><a class="reference internal" href="#id103"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_EDGE_NEAREST</span></code></a></li>
+<li><a class="reference internal" href="#id104"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_EDGE_NEAREST</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_INTERP_EDGE_LINEAR"><code class="docutils literal notranslate"><span class="pre">VVU_INTERP_EDGE_LINEAR</span></code></a><ul>
-<li><a class="reference internal" href="#id104"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_EDGE_LINEAR</span></code></a></li>
+<li><a class="reference internal" href="#id105"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_INTERP_EDGE_LINEAR</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vvu-line-constants">VVU_LINE constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.LINE_2_POINTS"><code class="docutils literal notranslate"><span class="pre">LINE_2_POINTS</span></code></a><ul>
-<li><a class="reference internal" href="#id105"><code class="docutils literal notranslate"><span class="pre">gxapi.LINE_2_POINTS</span></code></a></li>
+<li><a class="reference internal" href="#id106"><code class="docutils literal notranslate"><span class="pre">gxapi.LINE_2_POINTS</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.LINE_POINT_AZIMUTH"><code class="docutils literal notranslate"><span class="pre">LINE_POINT_AZIMUTH</span></code></a><ul>
-<li><a class="reference internal" href="#id106"><code class="docutils literal notranslate"><span class="pre">gxapi.LINE_POINT_AZIMUTH</span></code></a></li>
+<li><a class="reference internal" href="#id107"><code class="docutils literal notranslate"><span class="pre">gxapi.LINE_POINT_AZIMUTH</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vvu-mask-constants">VVU_MASK constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_MASK_INSIDE"><code class="docutils literal notranslate"><span class="pre">VVU_MASK_INSIDE</span></code></a><ul>
-<li><a class="reference internal" href="#id107"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MASK_INSIDE</span></code></a></li>
+<li><a class="reference internal" href="#id108"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MASK_INSIDE</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_MASK_OUTSIDE"><code class="docutils literal notranslate"><span class="pre">VVU_MASK_OUTSIDE</span></code></a><ul>
-<li><a class="reference internal" href="#id108"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MASK_OUTSIDE</span></code></a></li>
+<li><a class="reference internal" href="#id109"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MASK_OUTSIDE</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vvu-match-constants">VVU_MATCH constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_MATCH_FULL_STRINGS"><code class="docutils literal notranslate"><span class="pre">VVU_MATCH_FULL_STRINGS</span></code></a><ul>
-<li><a class="reference internal" href="#id109"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MATCH_FULL_STRINGS</span></code></a></li>
+<li><a class="reference internal" href="#id110"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MATCH_FULL_STRINGS</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_MATCH_INPUT_LENGTH"><code class="docutils literal notranslate"><span class="pre">VVU_MATCH_INPUT_LENGTH</span></code></a><ul>
-<li><a class="reference internal" href="#id110"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MATCH_INPUT_LENGTH</span></code></a></li>
+<li><a class="reference internal" href="#id111"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MATCH_INPUT_LENGTH</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vvu-mode-constants">VVU_MODE constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_MODE_MEAN"><code class="docutils literal notranslate"><span class="pre">VVU_MODE_MEAN</span></code></a><ul>
-<li><a class="reference internal" href="#id111"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MODE_MEAN</span></code></a></li>
+<li><a class="reference internal" href="#id112"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MODE_MEAN</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_MODE_MEDIAN"><code class="docutils literal notranslate"><span class="pre">VVU_MODE_MEDIAN</span></code></a><ul>
-<li><a class="reference internal" href="#id112"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MODE_MEDIAN</span></code></a></li>
+<li><a class="reference internal" href="#id113"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MODE_MEDIAN</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_MODE_MAXIMUM"><code class="docutils literal notranslate"><span class="pre">VVU_MODE_MAXIMUM</span></code></a><ul>
-<li><a class="reference internal" href="#id113"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MODE_MAXIMUM</span></code></a></li>
+<li><a class="reference internal" href="#id114"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MODE_MAXIMUM</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_MODE_MINIMUM"><code class="docutils literal notranslate"><span class="pre">VVU_MODE_MINIMUM</span></code></a><ul>
-<li><a class="reference internal" href="#id114"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MODE_MINIMUM</span></code></a></li>
+<li><a class="reference internal" href="#id115"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_MODE_MINIMUM</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vvu-offset-constants">VVU_OFFSET constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_OFFSET_FORWARD"><code class="docutils literal notranslate"><span class="pre">VVU_OFFSET_FORWARD</span></code></a><ul>
-<li><a class="reference internal" href="#id115"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_OFFSET_FORWARD</span></code></a></li>
+<li><a class="reference internal" href="#id116"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_OFFSET_FORWARD</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_OFFSET_BACKWARD"><code class="docutils literal notranslate"><span class="pre">VVU_OFFSET_BACKWARD</span></code></a><ul>
-<li><a class="reference internal" href="#id116"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_OFFSET_BACKWARD</span></code></a></li>
+<li><a class="reference internal" href="#id117"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_OFFSET_BACKWARD</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_OFFSET_RIGHT"><code class="docutils literal notranslate"><span class="pre">VVU_OFFSET_RIGHT</span></code></a><ul>
-<li><a class="reference internal" href="#id117"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_OFFSET_RIGHT</span></code></a></li>
+<li><a class="reference internal" href="#id118"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_OFFSET_RIGHT</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_OFFSET_LEFT"><code class="docutils literal notranslate"><span class="pre">VVU_OFFSET_LEFT</span></code></a><ul>
-<li><a class="reference internal" href="#id118"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_OFFSET_LEFT</span></code></a></li>
+<li><a class="reference internal" href="#id119"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_OFFSET_LEFT</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vvu-prune-constants">VVU_PRUNE constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_PRUNE_DUMMY"><code class="docutils literal notranslate"><span class="pre">VVU_PRUNE_DUMMY</span></code></a><ul>
-<li><a class="reference internal" href="#id119"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_PRUNE_DUMMY</span></code></a></li>
+<li><a class="reference internal" href="#id120"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_PRUNE_DUMMY</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_PRUNE_VALID"><code class="docutils literal notranslate"><span class="pre">VVU_PRUNE_VALID</span></code></a><ul>
-<li><a class="reference internal" href="#id120"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_PRUNE_VALID</span></code></a></li>
+<li><a class="reference internal" href="#id121"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_PRUNE_VALID</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vvu-spl-constants">VVU_SPL constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_SPL_LINEAR"><code class="docutils literal notranslate"><span class="pre">VVU_SPL_LINEAR</span></code></a><ul>
-<li><a class="reference internal" href="#id121"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_SPL_LINEAR</span></code></a></li>
+<li><a class="reference internal" href="#id122"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_SPL_LINEAR</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_SPL_CUBIC"><code class="docutils literal notranslate"><span class="pre">VVU_SPL_CUBIC</span></code></a><ul>
-<li><a class="reference internal" href="#id122"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_SPL_CUBIC</span></code></a></li>
+<li><a class="reference internal" href="#id123"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_SPL_CUBIC</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_SPL_AKIMA"><code class="docutils literal notranslate"><span class="pre">VVU_SPL_AKIMA</span></code></a><ul>
-<li><a class="reference internal" href="#id123"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_SPL_AKIMA</span></code></a></li>
+<li><a class="reference internal" href="#id124"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_SPL_AKIMA</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_SPL_NEAREST"><code class="docutils literal notranslate"><span class="pre">VVU_SPL_NEAREST</span></code></a><ul>
-<li><a class="reference internal" href="#id124"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_SPL_NEAREST</span></code></a></li>
+<li><a class="reference internal" href="#id125"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_SPL_NEAREST</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vvu-srchrepl-case-constants">VVU_SRCHREPL_CASE constants</a><ul>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_SRCHREPL_CASE_TOLERANT"><code class="docutils literal notranslate"><span class="pre">VVU_SRCHREPL_CASE_TOLERANT</span></code></a><ul>
-<li><a class="reference internal" href="#id125"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_SRCHREPL_CASE_TOLERANT</span></code></a></li>
+<li><a class="reference internal" href="#id126"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_SRCHREPL_CASE_TOLERANT</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#geosoft.gxapi.VVU_SRCHREPL_CASE_SENSITIVE"><code class="docutils literal notranslate"><span class="pre">VVU_SRCHREPL_CASE_SENSITIVE</span></code></a><ul>
-<li><a class="reference internal" href="#id126"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_SRCHREPL_CASE_SENSITIVE</span></code></a></li>
+<li><a class="reference internal" href="#id127"><code class="docutils literal notranslate"><span class="pre">gxapi.VVU_SRCHREPL_CASE_SENSITIVE</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1227,6 +1228,37 @@ the method will run faster if this stage can be skipped.</p>
 <p><span class="versionmodified added">Added in version 6.0.0.</span></p>
 </div>
 <p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="geosoft.gxapi.GXVVU.gaussian_energy_broaden">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">gaussian_energy_broaden</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vv_i</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vv_o</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fwhm_a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fwhm_b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fwhm_c</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">energy_a0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">energy_a1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">energy_a2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/geosoft/gxapi/GXVVU.html#GXVVU.gaussian_energy_broaden"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#geosoft.gxapi.GXVVU.gaussian_energy_broaden" title="Link to this definition">¶</a></dt>
+<dd><p>Apply energy-dependent Gaussian broadening (GEB) to a <a class="reference internal" href="GXVV.html#geosoft.gxapi.GXVV" title="geosoft.gxapi.GXVV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXVV</span></code></a>, as used to apply a detector’s resolution on top of a reference/simulated gamma-ray spectrum.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vv_i</strong> (<a class="reference internal" href="GXVV.html#geosoft.gxapi.GXVV" title="geosoft.gxapi.GXVV"><em>GXVV</em></a>) – Input (unbroadened) <a class="reference internal" href="GXVV.html#geosoft.gxapi.GXVV" title="geosoft.gxapi.GXVV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXVV</span></code></a></p></li>
+<li><p><strong>vv_o</strong> (<a class="reference internal" href="GXVV.html#geosoft.gxapi.GXVV" title="geosoft.gxapi.GXVV"><em>GXVV</em></a>) – Output (broadened) <a class="reference internal" href="GXVV.html#geosoft.gxapi.GXVV" title="geosoft.gxapi.GXVV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXVV</span></code></a></p></li>
+<li><p><strong>fwhm_a</strong> (<em>float</em>) – FWHM constant coefficient (MeV)</p></li>
+<li><p><strong>fwhm_b</strong> (<em>float</em>) – FWHM linear (sqrt) coefficient (MeV^1/2)</p></li>
+<li><p><strong>fwhm_c</strong> (<em>float</em>) – FWHM quadratic coefficient (unitless)</p></li>
+<li><p><strong>energy_a0</strong> (<em>float</em>) – Energy calibration constant term (MeV)</p></li>
+<li><p><strong>energy_a1</strong> (<em>float</em>) – Energy calibration linear term (MeV/channel)</p></li>
+<li><p><strong>energy_a2</strong> (<em>float</em>) – Energy calibration quadratic term (MeV/channel^2)</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2026.2.0.</span></p>
+</div>
+<p><strong>License:</strong> <a class="reference external" href="https://geosoftgxdev.atlassian.net/wiki/spaces/GD/pages/2359406/License#License-end-user-lic">Geosoft End-User License</a></p>
+<p><strong>Note:</strong> FWHM(E) = fwhm_a + fwhm_b*sqrt(E + fwhm_c*E^2), E in MeV - see Fauzi et al.,
+J. Phys.: Conf. Ser. 2431 012070 (2022), doi:10.1088/1742-6596/2431/1/012070.</p>
+<p>Per-channel energy is E(channel) = energy_a0 + energy_a1*channel + energy_a2*channel^2,
+i.e. energy_a2 multiplies channel^2 and is not itself squared.</p>
+<p>All six coefficients must be on an MeV scale, as required by the FWHM formula. An MCF
+file’s energyCal A0/A1/A2 are in keV (e.g. A1 = 11.71875 keV/channel for a
+256-channel/3000 keV detector), so divide all three by 1000 before calling.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -2425,7 +2457,7 @@ of the data.</p>
 of the data. Returns index of first item matching
 the input string.
 If start index is -1 or dummy, then full <a class="reference internal" href="GXVV.html#geosoft.gxapi.GXVV" title="geosoft.gxapi.GXVV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXVV</span></code></a> is searched.
-Use <a class="reference internal" href="#id110" title="geosoft.gxapi.VVU_MATCH_INPUT_LENGTH"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VVU_MATCH_INPUT_LENGTH</span></code></a> to match the first part of a string.
+Use <a class="reference internal" href="#id111" title="geosoft.gxapi.VVU_MATCH_INPUT_LENGTH"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VVU_MATCH_INPUT_LENGTH</span></code></a> to match the first part of a string.
 This is also recommended for matching numerical values, since
 the displayed value in the database may not be the same as the
 stored value.</p>
@@ -2631,8 +2663,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">QC_CRITERION_2</span></span><a class="headerlink" href="#geosoft.gxapi.QC_CRITERION_2" title="Link to this definition">¶</a></dt>
 <dd><p>2</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id77">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">QC_CRITERION_2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id77" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id78">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">QC_CRITERION_2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id78" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2642,8 +2674,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">QC_CRITERION_12</span></span><a class="headerlink" href="#geosoft.gxapi.QC_CRITERION_12" title="Link to this definition">¶</a></dt>
 <dd><p>12</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id78">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">QC_CRITERION_12</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id78" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id79">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">QC_CRITERION_12</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id79" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2657,8 +2689,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">TEM_ARRAY_VERTICALSOUNDING</span></span><a class="headerlink" href="#geosoft.gxapi.TEM_ARRAY_VERTICALSOUNDING" title="Link to this definition">¶</a></dt>
 <dd><p>Verticalsounding</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id79">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">TEM_ARRAY_VERTICALSOUNDING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id79" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id80">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">TEM_ARRAY_VERTICALSOUNDING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id80" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2668,8 +2700,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">TEM_ARRAY_PROFILING</span></span><a class="headerlink" href="#geosoft.gxapi.TEM_ARRAY_PROFILING" title="Link to this definition">¶</a></dt>
 <dd><p>Profiling</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id80">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">TEM_ARRAY_PROFILING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id80" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id81">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">TEM_ARRAY_PROFILING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id81" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2679,8 +2711,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">TEM_ARRAY_BOREHOLE</span></span><a class="headerlink" href="#geosoft.gxapi.TEM_ARRAY_BOREHOLE" title="Link to this definition">¶</a></dt>
 <dd><p>Borehole</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id81">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">TEM_ARRAY_BOREHOLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id81" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id82">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">TEM_ARRAY_BOREHOLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id82" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2692,10 +2724,10 @@ random number generator used.</p>
 <dl class="py data">
 <dt class="sig sig-object py" id="geosoft.gxapi.VV_DUP_AVERAGE">
 <span class="sig-name descname"><span class="pre">VV_DUP_AVERAGE</span></span><a class="headerlink" href="#geosoft.gxapi.VV_DUP_AVERAGE" title="Link to this definition">¶</a></dt>
-<dd><p>Average numeric values (for strings, same as <a class="reference internal" href="#id83" title="geosoft.gxapi.VV_DUP_1"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VV_DUP_1</span></code></a>)</p>
+<dd><p>Average numeric values (for strings, same as <a class="reference internal" href="#id84" title="geosoft.gxapi.VV_DUP_1"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VV_DUP_1</span></code></a>)</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id82">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VV_DUP_AVERAGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id82" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id83">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VV_DUP_AVERAGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id83" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2705,8 +2737,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VV_DUP_1</span></span><a class="headerlink" href="#geosoft.gxapi.VV_DUP_1" title="Link to this definition">¶</a></dt>
 <dd><p>Use first value of the pair</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id83">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VV_DUP_1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id83" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id84">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VV_DUP_1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id84" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2716,8 +2748,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VV_DUP_2</span></span><a class="headerlink" href="#geosoft.gxapi.VV_DUP_2" title="Link to this definition">¶</a></dt>
 <dd><p>Use second value of the pair</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id84">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VV_DUP_2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id84" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id85">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VV_DUP_2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id85" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2727,8 +2759,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VV_DUP_DUMMY</span></span><a class="headerlink" href="#geosoft.gxapi.VV_DUP_DUMMY" title="Link to this definition">¶</a></dt>
 <dd><p>Set to dummy</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id85">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VV_DUP_DUMMY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id85" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id86">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VV_DUP_DUMMY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id86" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2738,8 +2770,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VV_DUP_SAMPLE</span></span><a class="headerlink" href="#geosoft.gxapi.VV_DUP_SAMPLE" title="Link to this definition">¶</a></dt>
 <dd><p>Set to “3” (cannot use with string data <a class="reference internal" href="GXVV.html#geosoft.gxapi.GXVV" title="geosoft.gxapi.GXVV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXVV</span></code></a>)</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id86">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VV_DUP_SAMPLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#id86" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id87">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VV_DUP_SAMPLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#id87" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2753,8 +2785,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VV_XYDUP_AVERAGE</span></span><a class="headerlink" href="#geosoft.gxapi.VV_XYDUP_AVERAGE" title="Link to this definition">¶</a></dt>
 <dd><p>Average</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id87">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VV_XYDUP_AVERAGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id87" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id88">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VV_XYDUP_AVERAGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id88" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2764,8 +2796,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VV_XYDUP_SUM</span></span><a class="headerlink" href="#geosoft.gxapi.VV_XYDUP_SUM" title="Link to this definition">¶</a></dt>
 <dd><p>Sum</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id88">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VV_XYDUP_SUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id88" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id89">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VV_XYDUP_SUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id89" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2779,8 +2811,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_CASE_TOLERANT</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_CASE_TOLERANT" title="Link to this definition">¶</a></dt>
 <dd><p>Tolerant</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id89">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_CASE_TOLERANT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id89" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id90">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_CASE_TOLERANT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id90" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2790,8 +2822,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_CASE_SENSITIVE</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_CASE_SENSITIVE" title="Link to this definition">¶</a></dt>
 <dd><p>Sensitive</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id90">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_CASE_SENSITIVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id90" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id91">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_CASE_SENSITIVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id91" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2805,8 +2837,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_CLIP_DUMMY</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_CLIP_DUMMY" title="Link to this definition">¶</a></dt>
 <dd><p>Clip replaces clipped values with a dummy.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id91">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_CLIP_DUMMY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id91" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id92">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_CLIP_DUMMY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id92" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2816,8 +2848,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_CLIP_LIMIT</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_CLIP_LIMIT" title="Link to this definition">¶</a></dt>
 <dd><p>Clip replaces clipped values with the limit.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id92">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_CLIP_LIMIT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id92" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id93">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_CLIP_LIMIT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id93" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2831,8 +2863,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_DUMMYREPEAT_FIRST</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_DUMMYREPEAT_FIRST" title="Link to this definition">¶</a></dt>
 <dd><p>Dummies all but first point.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id93">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_DUMMYREPEAT_FIRST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id93" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id94">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_DUMMYREPEAT_FIRST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id94" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2842,8 +2874,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_DUMMYREPEAT_LAST</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_DUMMYREPEAT_LAST" title="Link to this definition">¶</a></dt>
 <dd><p>Dummies all but last point.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id94">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_DUMMYREPEAT_LAST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id94" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id95">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_DUMMYREPEAT_LAST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id95" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2853,8 +2885,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_DUMMYREPEAT_MIDDLE</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_DUMMYREPEAT_MIDDLE" title="Link to this definition">¶</a></dt>
 <dd><p>Dummies all but middle point.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id95">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_DUMMYREPEAT_MIDDLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id95" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id96">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_DUMMYREPEAT_MIDDLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id96" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2868,8 +2900,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_INTERP_NEAREST</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_INTERP_NEAREST" title="Link to this definition">¶</a></dt>
 <dd><p>Nearest</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id96">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_NEAREST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id96" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id97">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_NEAREST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id97" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2879,8 +2911,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_INTERP_LINEAR</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_INTERP_LINEAR" title="Link to this definition">¶</a></dt>
 <dd><p>Linear</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id97">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_LINEAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id97" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id98">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_LINEAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id98" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2890,8 +2922,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_INTERP_CUBIC</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_INTERP_CUBIC" title="Link to this definition">¶</a></dt>
 <dd><p>Cubic</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id98">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_CUBIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id98" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id99">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_CUBIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id99" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2901,8 +2933,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_INTERP_AKIMA</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_INTERP_AKIMA" title="Link to this definition">¶</a></dt>
 <dd><p>Akima</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id99">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_AKIMA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#id99" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id100">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_AKIMA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#id100" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2912,8 +2944,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_INTERP_PREDICT</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_INTERP_PREDICT" title="Link to this definition">¶</a></dt>
 <dd><p>Predict</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id100">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_PREDICT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#id100" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id101">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_PREDICT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#id101" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2927,8 +2959,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_INTERP_EDGE_NONE</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_INTERP_EDGE_NONE" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id101">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_EDGE_NONE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id101" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id102">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_EDGE_NONE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id102" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2938,8 +2970,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_INTERP_EDGE_SAME</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_INTERP_EDGE_SAME" title="Link to this definition">¶</a></dt>
 <dd><p>Same</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id102">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_EDGE_SAME</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id102" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id103">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_EDGE_SAME</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id103" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2949,8 +2981,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_INTERP_EDGE_NEAREST</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_INTERP_EDGE_NEAREST" title="Link to this definition">¶</a></dt>
 <dd><p>Nearest</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id103">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_EDGE_NEAREST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id103" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id104">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_EDGE_NEAREST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id104" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2960,8 +2992,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_INTERP_EDGE_LINEAR</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_INTERP_EDGE_LINEAR" title="Link to this definition">¶</a></dt>
 <dd><p>Linear</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id104">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_EDGE_LINEAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id104" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id105">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_INTERP_EDGE_LINEAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id105" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2975,8 +3007,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">LINE_2_POINTS</span></span><a class="headerlink" href="#geosoft.gxapi.LINE_2_POINTS" title="Link to this definition">¶</a></dt>
 <dd><p>Line 2 points</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id105">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">LINE_2_POINTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id105" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id106">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">LINE_2_POINTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id106" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2986,8 +3018,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">LINE_POINT_AZIMUTH</span></span><a class="headerlink" href="#geosoft.gxapi.LINE_POINT_AZIMUTH" title="Link to this definition">¶</a></dt>
 <dd><p>Line point azimuth</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id106">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">LINE_POINT_AZIMUTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id106" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id107">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">LINE_POINT_AZIMUTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id107" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3001,8 +3033,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_MASK_INSIDE</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_MASK_INSIDE" title="Link to this definition">¶</a></dt>
 <dd><p>Mask <a class="reference internal" href="GXVV.html#geosoft.gxapi.GXVV" title="geosoft.gxapi.GXVV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXVV</span></code></a> is set to dummy at locations inside the <a class="reference internal" href="GXPLY.html#geosoft.gxapi.GXPLY" title="geosoft.gxapi.GXPLY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXPLY</span></code></a>.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id107">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MASK_INSIDE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id107" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id108">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MASK_INSIDE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id108" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3012,8 +3044,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_MASK_OUTSIDE</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_MASK_OUTSIDE" title="Link to this definition">¶</a></dt>
 <dd><p>Mask <a class="reference internal" href="GXVV.html#geosoft.gxapi.GXVV" title="geosoft.gxapi.GXVV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXVV</span></code></a> is set to dummy at locations outside the <a class="reference internal" href="GXPLY.html#geosoft.gxapi.GXPLY" title="geosoft.gxapi.GXPLY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GXPLY</span></code></a>.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id108">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MASK_OUTSIDE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id108" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id109">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MASK_OUTSIDE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id109" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3027,8 +3059,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_MATCH_FULL_STRINGS</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_MATCH_FULL_STRINGS" title="Link to this definition">¶</a></dt>
 <dd><p>Entire string</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id109">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MATCH_FULL_STRINGS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id109" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id110">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MATCH_FULL_STRINGS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id110" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3038,8 +3070,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_MATCH_INPUT_LENGTH</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_MATCH_INPUT_LENGTH" title="Link to this definition">¶</a></dt>
 <dd><p>Match the first part of a string.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id110">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MATCH_INPUT_LENGTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id110" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id111">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MATCH_INPUT_LENGTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id111" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3053,8 +3085,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_MODE_MEAN</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_MODE_MEAN" title="Link to this definition">¶</a></dt>
 <dd><p>Mean</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id111">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MODE_MEAN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id111" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id112">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MODE_MEAN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id112" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3064,8 +3096,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_MODE_MEDIAN</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_MODE_MEDIAN" title="Link to this definition">¶</a></dt>
 <dd><p>Median</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id112">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MODE_MEDIAN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id112" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id113">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MODE_MEDIAN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id113" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3075,8 +3107,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_MODE_MAXIMUM</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_MODE_MAXIMUM" title="Link to this definition">¶</a></dt>
 <dd><p>Maximum</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id113">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MODE_MAXIMUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id113" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id114">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MODE_MAXIMUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id114" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3086,8 +3118,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_MODE_MINIMUM</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_MODE_MINIMUM" title="Link to this definition">¶</a></dt>
 <dd><p>Minimum</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id114">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MODE_MINIMUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id114" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id115">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_MODE_MINIMUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id115" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3101,8 +3133,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_OFFSET_FORWARD</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_OFFSET_FORWARD" title="Link to this definition">¶</a></dt>
 <dd><p>Forward</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id115">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_OFFSET_FORWARD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id115" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id116">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_OFFSET_FORWARD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id116" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3112,8 +3144,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_OFFSET_BACKWARD</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_OFFSET_BACKWARD" title="Link to this definition">¶</a></dt>
 <dd><p>Backward</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id116">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_OFFSET_BACKWARD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id116" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id117">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_OFFSET_BACKWARD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id117" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3123,8 +3155,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_OFFSET_RIGHT</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_OFFSET_RIGHT" title="Link to this definition">¶</a></dt>
 <dd><p>Right</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id117">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_OFFSET_RIGHT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id117" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id118">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_OFFSET_RIGHT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id118" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3134,8 +3166,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_OFFSET_LEFT</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_OFFSET_LEFT" title="Link to this definition">¶</a></dt>
 <dd><p>Left</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id118">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_OFFSET_LEFT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id118" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id119">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_OFFSET_LEFT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id119" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3149,8 +3181,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_PRUNE_DUMMY</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_PRUNE_DUMMY" title="Link to this definition">¶</a></dt>
 <dd><p>0</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id119">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_PRUNE_DUMMY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id119" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id120">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_PRUNE_DUMMY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id120" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3160,8 +3192,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_PRUNE_VALID</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_PRUNE_VALID" title="Link to this definition">¶</a></dt>
 <dd><p>1</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id120">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_PRUNE_VALID</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id120" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id121">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_PRUNE_VALID</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id121" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3175,8 +3207,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_SPL_LINEAR</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_SPL_LINEAR" title="Link to this definition">¶</a></dt>
 <dd><p>Linear</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id121">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_SPL_LINEAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id121" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id122">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_SPL_LINEAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id122" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3186,8 +3218,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_SPL_CUBIC</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_SPL_CUBIC" title="Link to this definition">¶</a></dt>
 <dd><p>Cubic</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id122">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_SPL_CUBIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id122" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id123">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_SPL_CUBIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id123" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3197,8 +3229,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_SPL_AKIMA</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_SPL_AKIMA" title="Link to this definition">¶</a></dt>
 <dd><p>Akima</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id123">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_SPL_AKIMA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id123" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id124">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_SPL_AKIMA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#id124" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3208,8 +3240,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_SPL_NEAREST</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_SPL_NEAREST" title="Link to this definition">¶</a></dt>
 <dd><p>Nearest</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id124">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_SPL_NEAREST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id124" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id125">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_SPL_NEAREST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#id125" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3223,8 +3255,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_SRCHREPL_CASE_TOLERANT</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_SRCHREPL_CASE_TOLERANT" title="Link to this definition">¶</a></dt>
 <dd><p>Tolerant</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id125">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_SRCHREPL_CASE_TOLERANT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id125" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id126">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_SRCHREPL_CASE_TOLERANT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#id126" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3234,8 +3266,8 @@ random number generator used.</p>
 <span class="sig-name descname"><span class="pre">VVU_SRCHREPL_CASE_SENSITIVE</span></span><a class="headerlink" href="#geosoft.gxapi.VVU_SRCHREPL_CASE_SENSITIVE" title="Link to this definition">¶</a></dt>
 <dd><p>Sensitive</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id126">
-<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_SRCHREPL_CASE_SENSITIVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id126" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id127">
+<span class="sig-prename descclassname"><span class="pre">gxapi.</span></span><span class="sig-name descname"><span class="pre">VVU_SRCHREPL_CASE_SENSITIVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#id127" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -3256,7 +3288,7 @@ random number generator used.</p>
         <li class="right" style="margin-right: 10px">
           <a href="genindex.html" title="General Index"
              >index</a></li>
-        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Geosoft GX Python API 2026.2.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">GXVVU class</a></li> 
       </ul>
     </div>
